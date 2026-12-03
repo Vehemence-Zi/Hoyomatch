@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About the HoyoMatch project and how the quiz works.">
+  <title>HoyoMatch | About</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-starrail.css">
+  <link rel="stylesheet" href="theme-genshin.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="page-about">
+
+  <!-- Original Path / Element symbols, reused with <use href="#i-name"> -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-destruction" viewBox="0 0 24 24"><path d="M12 2v13"/><path d="M8.5 6h7"/><path d="M12 15l-2 3h4z"/><path d="M4 21l3.5-3.5M20 21l-3.5-3.5M2.5 13.5h3.5M21.5 13.5H18"/></symbol>
+    <symbol id="i-hunt" viewBox="0 0 24 24"><circle cx="13" cy="11" r="7.5"/><circle cx="13" cy="11" r="3"/><path d="M2.5 21.5L13 11"/><path d="M2.5 21.5h4.5M2.5 21.5V17"/></symbol>
+    <symbol id="i-erudition" viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1 9 1v13c-3-2-6-2.2-9-1z"/><path d="M21 5.5c-3-1.2-6-1-9 1v13c3-2 6-2.2 9-1z"/><path d="M12 2.5v1.5"/></symbol>
+    <symbol id="i-harmony" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><circle cx="8" cy="15" r="4.5"/><circle cx="16" cy="15" r="4.5"/></symbol>
+    <symbol id="i-nihility" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="14.5" cy="9.5" r="5.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-preservation" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9-8 11c-4.6-2-8-6-8-11V5z"/><path d="M12 7v9M8 11h8"/></symbol>
+    <symbol id="i-abundance" viewBox="0 0 24 24"><path d="M12 11c-2.5-2.5-2.5-6 0-8.5c2.5 2.5 2.5 6 0 8.5z"/><path d="M12 13c2.5 2.5 2.5 6 0 8.5c-2.5-2.5-2.5-6 0-8.5z"/><path d="M11 12c-2.5 2.5-6 2.5-8.5 0c2.5-2.5 6-2.5 8.5 0z"/><path d="M13 12c2.5-2.5 6-2.5 8.5 0c-2.5 2.5-6 2.5-8.5 0z"/></symbol>
+    <symbol id="i-remembrance" viewBox="0 0 24 24"><path d="M20.5 3.5C12 4 6 10 5 19.5"/><path d="M20.5 3.5c0 6.5-5 11.5-11.5 12.5"/><path d="M12.5 9.5l-3 1M15 7.5l-2 .5"/><path d="M5 19.5l-2 2"/></symbol>
+    <symbol id="i-elation" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 10q1.5-2 3 0M13.5 10q1.5-2 3 0"/><path d="M7 14q5 5.5 10 0z"/></symbol>
+    <symbol id="i-pyro" viewBox="0 0 24 24"><path d="M12 2c1.2 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.8-5 3-6c0 2 1 3.2 2.2 3.2C11 7.5 10 5 12 2z"/></symbol>
+    <symbol id="i-hydro" viewBox="0 0 24 24"><path d="M12 2.5c4 5 7 8.8 7 12.5a7 7 0 0 1-14 0c0-3.7 3-7.5 7-12.5z"/><path d="M8.5 15a3.5 3.5 0 0 0 3.5 3.5"/></symbol>
+    <symbol id="i-anemo" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></symbol>
+    <symbol id="i-electro" viewBox="0 0 24 24"><path d="M13.5 2L5 13.5h6.5L10 22l9-11.5h-6.5z"/></symbol>
+    <symbol id="i-dendro" viewBox="0 0 24 24"><path d="M5 19C5 9.5 11 4 20 4c0 9-5.5 15-15 15z"/><path d="M5 19l9.5-9.5"/></symbol>
+    <symbol id="i-cryo" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 3.8l3 2l3-2M9 20.2l3-2l3 2"/></symbol>
+    <symbol id="i-geo" viewBox="0 0 24 24"><path d="M12 2l7 6.5L12 22L5 8.5z"/><path d="M5 8.5h14M9 8.5l3 13.5l3-13.5"/></symbol>
+    <symbol id="i-multi" viewBox="0 0 24 24"><path d="M12 2l2 7l7-2l-5 5l5 5l-7-2l-2 7l-2-7l-7 2l5-5l-5-5l7 2z"/></symbol>
+  </svg>
+
+  <header>
+    <div class="brand-wrapper">
+      <div class="brand-badge">HUD v1.0</div>
+      <div class="brand-title">Hoyo<span>Match</span></div>
+    </div>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="index.html">
+            <img class="nav-thumb" src="images/nav-home.png" alt="Home icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 01</span>
+              <span class="nav-name">Command</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="starrail.html">
+            <img class="nav-thumb" src="images/nav-starrail.png" alt="Honkai: Star Rail icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 02</span>
+              <span class="nav-name">Astral Paths</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="genshin.html">
+            <img class="nav-thumb" src="images/nav-genshin.png" alt="Genshin Impact icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 03</span>
+              <span class="nav-name">Teyvat Codex</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="quiz.html">
+            <img class="nav-thumb" src="images/nav-quiz.png" alt="Quiz icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 04</span>
+              <span class="nav-name">Assessment</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item nav-more">
+          <details>
+            <summary class="active">
+              <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="nav-label">
+                <span class="nav-tag">Nav 05</span>
+                <span class="nav-name">More</span>
+              </span>
+            </summary>
+            <ul class="nav-dropdown">
+            <li><a href="archetypes.html">Archetypes</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="team.html">Team Builder</a></li>
+            <li><a href="about.html" class="active" aria-current="page">About</a></li>
+            <li><a href="feedback.html">Terminal Log (Comments)</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-viewport">
+
+    <section class="page-hero" aria-labelledby="page-title">
+      <span class="page-tagline">Project Dossier</span>
+      <h1 class="page-title" id="page-title">About HoyoMatch</h1>
+      <p class="page-desc">A fan-made personality quiz and character codex for players of Honkai: Star Rail and Genshin Impact.</p>
+    </section>
+
+    <div class="about-grid">
+      <section class="info-panel" aria-labelledby="a-purpose">
+        <h2 class="section-headline" id="a-purpose">Purpose</h2>
+        <p>Both games have huge casts with distinct personalities, but neither offers a fun way to find out which characters you're most like. HoyoMatch gives fans a personality quiz, full character profiles and tools to explore both rosters side by side.</p>
+      </section>
+      <section class="info-panel" aria-labelledby="a-audience">
+        <h2 class="section-headline" id="a-audience">Who It's For</h2>
+        <ul class="plain-list">
+          <li>Players of Honkai: Star Rail, Genshin Impact, or both</li>
+          <li>Fans who love personality quizzes and character lore</li>
+          <li>New players deciding which characters to learn about first</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="info-panel" id="scoring" aria-labelledby="a-score">
+      <h2 class="section-headline" id="a-score">How the Quiz Scores You</h2>
+      <ol class="steps-list">
+        <li><strong>Random questions.</strong> Each quiz picks 12 questions at random from a pool of 100 (Star Rail) or 104 (Genshin) and shuffles the answers, so no two attempts are the same.</li>
+        <li><strong>Group points.</strong> Every answer gives points to one or two Paths or Elements. Because each set of questions is different, your points for each group are turned into a percentage of the most you could have earned for it. The highest percentage becomes your result.</li>
+        <li><strong>Personality axes.</strong> Every answer also moves you along six personality axes, listed in the table below.</li>
+        <li><strong>Character traits.</strong> Each character's four personality traits (like "Stoic" or "Bubbly") are converted into scores on the same six axes.</li>
+        <li><strong>Closest match.</strong> Inside your Path or Element, the character whose axis scores point in the most similar direction to yours is your match (this uses cosine similarity).</li>
+      </ol>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>The six personality axes used by the quiz and Team Builder.</caption>
+          <thead><tr><th scope="col">Axis</th><th scope="col">Low End</th><th scope="col">High End</th><th scope="col">What It Measures</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Energy</th><td>Calm</td><td>Bold</td><td>How much you charge in versus hang back.</td></tr>
+          <tr><th scope="row">Social</th><td>Reserved</td><td>Outgoing</td><td>How much you seek out people versus your own space.</td></tr>
+          <tr><th scope="row">Playful</th><td>Serious</td><td>Playful</td><td>Whether you lean toward fun and chaos or rules and duty.</td></tr>
+          <tr><th scope="row">Heart</th><td>Detached</td><td>Caring</td><td>How much you lead with care and protection.</td></tr>
+          <tr><th scope="row">Mind</th><td>Instinctive</td><td>Analytical</td><td>Whether you trust gut feeling or careful analysis.</td></tr>
+          <tr><th scope="row">Drive</th><td>Easygoing</td><td>Driven</td><td>How hard you push toward goals versus going with the flow.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="info-panel" aria-labelledby="a-credits">
+      <h2 class="section-headline" id="a-credits">Credits &amp; Sources</h2>
+      <ul class="plain-list">
+        <li>Honkai: Star Rail and Genshin Impact, including their characters, icons and artwork, belong to HoYoverse. HoyoMatch is a non-commercial fan project for a class assignment.</li>
+        <li>Character rosters and background facts were checked against the <a href="https://honkai-star-rail.fandom.com/wiki/Character">Honkai: Star Rail Wiki</a>, the <a href="https://genshin-impact.fandom.com/wiki/Character">Genshin Impact Wiki</a> and game news coverage, current to December 2026 (Star Rail 4.7, Genshin 7.2).</li>
+        <li>Character icons are the games' own round icons (© COGNOSPHERE / HoYoverse), collected from skowt.cc for non-commercial fan use.</li>
+        <li>Personality summaries, quiz questions, archetypes and "Personality Match" lines were written for this site.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <nav aria-label="Footer navigation">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="starrail.html">Star Rail</a></li>
+        <li><a href="genshin.html">Genshin</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="archetypes.html">Archetypes</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="team.html">Team Builder</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="feedback.html">Terminal Log</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 HoyoMatch &bull; Neural Calibration Project &bull; Fan-made, not affiliated with HoYoverse &bull; Game art &copy; HoYoverse</p>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

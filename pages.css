@@ -1,0 +1,1845 @@
+/* =========================================
+   HOYOMATCH: EXTRA PAGES
+   Quiz picker, quizzes, results, compare, archetypes,
+   team builder, about and feedback.
+   Loaded after style.css and the theme files.
+   ========================================= */
+
+body {
+  --accent: var(--hsr-color);
+  --accent-soft: rgba(0, 229, 255, 0.12);
+}
+
+/* Pages that mix both games get both backgrounds, side by side */
+body.page-picker::before,
+body.page-home::before,
+body.page-results::before,
+body.page-compare::before,
+body.page-archetypes::before,
+body.page-team::before,
+body.page-about::before,
+body.page-feedback::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(6, 8, 18, 0.45) 0%, rgba(6, 8, 18, 0.85) 45%, rgba(6, 8, 18, 0.97) 100%),
+    linear-gradient(90deg, rgba(6, 8, 18, 0) 35%, rgba(6, 8, 18, 0.75) 50%, rgba(6, 8, 18, 0) 65%),
+    url("images/bg-starrail.jpg") left top / 50% auto no-repeat,
+    url("images/bg-genshin.jpg") right top / 50% auto no-repeat;
+}
+
+/* ---------- shared building blocks ---------- */
+.info-panel {
+  margin-bottom: 2.5rem;
+  padding: 2rem;
+  background: rgba(15, 19, 34, 0.82);
+  border: 1px solid var(--border-hud);
+  backdrop-filter: blur(6px);
+}
+
+.info-panel p + p {
+  margin-top: 0.9rem;
+}
+
+.info-panel a:not([class]),
+.muted a,
+.data-table a {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.section-subhead {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.steps-list,
+.plain-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1rem 0 1.25rem 1.25rem;
+  line-height: 1.6;
+}
+
+.steps-list li::marker {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.plain-list li::marker {
+  color: var(--accent);
+}
+
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+button.btn-outline {
+  cursor: pointer;
+  font: inherit;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- symbol sizes on these pages ---------- */
+.cell-sym {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.cell-sym .sym-img,
+.cell-sym .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.cell-sym .icon {
+  color: var(--accent);
+}
+
+/* =========================================
+   QUIZ PICKER (quiz.html)
+   ========================================= */
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  list-style: none;
+}
+
+.picker-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 2rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  border: 1px solid var(--border-hud);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.picker-card:hover,
+.picker-card:focus-visible {
+  transform: translateY(-4px);
+}
+
+.picker-card p {
+  color: #C7D0DD;
+  line-height: 1.6;
+}
+
+.picker-starrail {
+  background:
+    radial-gradient(circle at 80% 0%, rgba(93, 63, 211, 0.45), transparent 60%),
+    rgba(8, 10, 24, 0.9);
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+
+.picker-starrail:hover,
+.picker-starrail:focus-visible {
+  border-color: var(--hsr-color);
+}
+
+.picker-genshin {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(232, 194, 82, 0.28), transparent 60%),
+    rgba(20, 18, 14, 0.9);
+  border: 1px solid rgba(232, 194, 82, 0.45);
+  border-radius: 18px;
+}
+
+.picker-genshin:hover,
+.picker-genshin:focus-visible {
+  border-color: var(--genshin-gold);
+  box-shadow: 0 0 30px rgba(232, 194, 82, 0.2);
+}
+
+.picker-both {
+  background:
+    linear-gradient(120deg, rgba(93, 63, 211, 0.4), rgba(6, 8, 18, 0.9) 50%, rgba(232, 194, 82, 0.25)),
+    rgba(10, 12, 22, 0.92);
+  border-image: linear-gradient(120deg, var(--hsr-color), var(--genshin-gold)) 1;
+}
+
+.picker-both:hover,
+.picker-both:focus-visible {
+  box-shadow: 0 0 34px rgba(0, 229, 255, 0.15);
+}
+
+.picker-sigil {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.picker-sigil .sym-img,
+.picker-sigil .icon {
+  width: 56px;
+  height: 56px;
+}
+
+.picker-starrail .icon { color: var(--hsr-color); }
+.picker-genshin .icon { color: var(--genshin-gold); }
+.picker-both .icon { color: #C9B6FF; }
+
+.picker-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--hsr-color);
+}
+
+.picker-genshin .picker-kicker { color: var(--genshin-gold); }
+.picker-both .picker-kicker { color: #C9B6FF; }
+
+.picker-card h2 {
+  font-size: 1.6rem;
+}
+
+.picker-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.picker-cta {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   QUIZ PAGES (quiz-starrail.html, quiz-genshin.html)
+   ========================================= */
+.quiz-form {
+  max-width: 820px;
+  margin: 0 auto 3rem;
+}
+
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-progress progress {
+  flex: 1;
+  height: 8px;
+  appearance: none;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.quiz-progress progress::-webkit-progress-bar {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.quiz-progress progress::-webkit-progress-value {
+  background: var(--quiz-accent, var(--hsr-color));
+  transition: width 0.3s ease;
+}
+
+.quiz-progress progress::-moz-progress-bar {
+  background: var(--quiz-accent, var(--hsr-color));
+}
+
+.quiz-count {
+  min-width: 9rem;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.quiz-q {
+  padding: 2rem;
+  border: 1px solid var(--border-hud);
+  background: rgba(10, 13, 28, 0.88);
+  animation: quiz-in 0.35s ease;
+}
+
+@keyframes quiz-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.quiz-q legend {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  float: left;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.q-num {
+  flex: none;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--quiz-accent, var(--hsr-color));
+}
+
+.quiz-options {
+  clear: both;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.quiz-option {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border-hud);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.quiz-option:hover {
+  border-color: var(--quiz-accent, var(--hsr-color));
+}
+
+.quiz-option input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--quiz-accent, var(--hsr-color));
+}
+
+.quiz-option:has(input:checked) {
+  border-color: var(--quiz-accent, var(--hsr-color));
+  background: var(--quiz-soft, rgba(0, 229, 255, 0.1));
+}
+
+.quiz-option:has(input:focus-visible) {
+  outline: 2px solid var(--quiz-accent, var(--hsr-color));
+  outline-offset: 2px;
+}
+
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.quiz-mode-note {
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  border-left: 3px solid var(--quiz-accent, var(--hsr-color));
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Star Rail quiz: angled HUD panels */
+body.theme-starrail {
+  --quiz-accent: var(--hsr-color);
+  --quiz-soft: rgba(0, 229, 255, 0.1);
+}
+
+.theme-starrail .quiz-q {
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(93, 63, 211, 0.25), transparent 50%),
+    rgba(8, 10, 24, 0.9);
+}
+
+.theme-starrail .quiz-option {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* Genshin quiz: gold-trimmed rounded panels */
+body.theme-genshin {
+  --quiz-accent: var(--genshin-gold);
+  --quiz-soft: rgba(232, 194, 82, 0.12);
+}
+
+.theme-genshin .quiz-q {
+  border: 1px solid rgba(232, 194, 82, 0.45);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(232, 194, 82, 0.14), transparent 50%),
+    rgba(20, 18, 14, 0.9);
+  box-shadow: inset 0 0 0 4px rgba(20, 18, 14, 0.9), inset 0 0 0 5px rgba(232, 194, 82, 0.2);
+}
+
+.theme-genshin .quiz-option {
+  border-radius: 12px;
+}
+
+.theme-genshin .quiz-q legend {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.theme-genshin .btn-tactical {
+  background: var(--genshin-gold);
+}
+
+/* =========================================
+   RESULTS (results.html)
+   ========================================= */
+.result-section {
+  margin-bottom: 3rem;
+  padding: 2.25rem;
+  border: 1px solid var(--border-hud);
+}
+
+.result-section.theme-starrail {
+  background:
+    radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%),
+    rgba(8, 10, 24, 0.9);
+  clip-path: polygon(26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%, 0 26px);
+}
+
+.result-section.theme-genshin {
+  background:
+    radial-gradient(circle at 0% 0%, var(--accent-soft), transparent 55%),
+    rgba(20, 18, 14, 0.92);
+  border: 1px solid rgba(232, 194, 82, 0.4);
+  border-radius: 22px;
+}
+
+.result-banner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2rem;
+}
+
+.result-sigil {
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 130px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.theme-starrail .result-sigil {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.theme-genshin .result-sigil {
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(20, 18, 14, 0.9), 0 0 0 7px rgba(232, 194, 82, 0.5);
+}
+
+.result-sigil .sym-img,
+.result-sigil .icon {
+  width: 76px;
+  height: 76px;
+  color: var(--accent);
+}
+
+.result-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.result-title {
+  margin: 0.3rem 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.result-arch {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.result-desc {
+  margin: 0.75rem 0 1.25rem;
+  max-width: 70ch;
+  line-height: 1.7;
+  color: #D2D9E4;
+}
+
+.arch-lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.arch-lists h3,
+.arch-lists h4 {
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.arch-lists ul {
+  margin-left: 1.1rem;
+  line-height: 1.6;
+}
+
+.arch-lists li::marker {
+  color: var(--accent);
+}
+
+/* Matched character */
+.match-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--accent);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.theme-genshin .match-card {
+  border-radius: 16px;
+}
+
+.res-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 35%, var(--accent-soft), transparent 70%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.theme-genshin .res-portrait {
+  border-radius: 12px;
+}
+
+.res-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.res-mono {
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.match-name {
+  margin: 0.3rem 0;
+  font-size: 2rem;
+}
+
+.match-meta {
+  margin-bottom: 1rem;
+  color: var(--genshin-gold);
+  font-size: 0.9rem;
+}
+
+.match-pers {
+  margin-bottom: 1.25rem;
+  line-height: 1.7;
+  color: #D2D9E4;
+}
+
+/* Runners-up */
+.runner-wrap {
+  margin-bottom: 2rem;
+}
+
+.runner-list,
+.team-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.runner-card,
+.team-member a {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  border: 1px solid var(--border-hud);
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 255, 255, 0.03);
+  transition: background 0.2s ease;
+}
+
+.runner-card:hover,
+.runner-card:focus-visible,
+.team-member a:hover,
+.team-member a:focus-visible {
+  background: var(--accent-soft);
+}
+
+.runner-sym .sym-img,
+.runner-sym .icon {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+}
+
+.runner-text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.runner-text span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Score table + axes side by side */
+.result-data {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.data-table tr.is-winner {
+  background: var(--accent-soft);
+}
+
+.data-table tr.is-winner th {
+  color: var(--accent);
+}
+
+.meter-num {
+  margin-left: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Meters (score shares and personality axes) */
+meter {
+  width: 110px;
+  height: 10px;
+  vertical-align: middle;
+  appearance: none;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+meter::-webkit-meter-bar {
+  height: 10px;
+  border: none;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+meter::-webkit-meter-optimum-value,
+meter::-webkit-meter-suboptimum-value,
+meter::-webkit-meter-even-less-good-value {
+  background: var(--accent);
+}
+
+meter::-moz-meter-bar {
+  background: var(--accent);
+}
+
+.axis-list {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.axis-list dt {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.axis-list dt .axis-lean {
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.axis-list dd {
+  margin-bottom: 0.6rem;
+}
+
+.axis-meter {
+  width: 100%;
+}
+
+/* Cross-world pair */
+.pair-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.pair-side {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  min-width: 200px;
+  padding: 1.25rem;
+  text-align: center;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.pair-side.theme-starrail {
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+.pair-side.theme-genshin {
+  border-radius: 16px;
+}
+
+.pair-side strong {
+  font-size: 1.15rem;
+}
+
+.pair-side span:last-child {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.pair-sym .sym-img,
+.pair-sym .icon {
+  width: 52px;
+  height: 52px;
+  color: var(--accent);
+}
+
+.pair-link {
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   TABLES (compare.html, about.html, results.html)
+   ========================================= */
+.table-wrap {
+  margin-bottom: 2.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--border-hud);
+  background: rgba(10, 13, 26, 0.85);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.data-table caption {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  caption-side: top;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+  border-top: 1px solid var(--border-hud);
+  line-height: 1.5;
+}
+
+.data-table thead th {
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.data-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.data-table tbody th {
+  font-weight: 700;
+}
+
+.data-table-compact th,
+.data-table-compact td {
+  padding: 0.6rem 0.8rem;
+}
+
+.axis-num {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.axis-word {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   ARCHETYPES (archetypes.html)
+   ========================================= */
+.arch-section {
+  margin-bottom: 3rem;
+}
+
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.arch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.75rem;
+  line-height: 1.6;
+  border: 1px solid var(--border-hud);
+  border-top: 3px solid var(--accent);
+}
+
+.theme-starrail .arch-card {
+  background:
+    radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%),
+    rgba(8, 10, 24, 0.9);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+.theme-genshin .arch-card {
+  background:
+    radial-gradient(circle at 0% 0%, var(--accent-soft), transparent 55%),
+    rgba(20, 18, 14, 0.9);
+  border: 1px solid rgba(232, 194, 82, 0.35);
+  border-top: 3px solid var(--accent);
+  border-radius: 16px;
+}
+
+.arch-head {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.arch-sigil {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.theme-starrail .arch-sigil {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.theme-genshin .arch-sigil {
+  border-radius: 50%;
+}
+
+.arch-sigil .sym-img,
+.arch-sigil .icon {
+  width: 38px;
+  height: 38px;
+  color: var(--accent);
+}
+
+.arch-group {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.arch-card h3 {
+  font-size: 1.35rem;
+}
+
+.arch-card > p {
+  color: #D2D9E4;
+}
+
+.arch-chars {
+  margin-top: auto;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.arch-chars a {
+  color: var(--accent);
+}
+
+/* =========================================
+   TEAM BUILDER (team.html)
+   ========================================= */
+.team-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.team-slot {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.team-slot label,
+.form-field > label,
+.form-field legend {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+select,
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-hud);
+  border-radius: 0;
+}
+
+select option,
+select optgroup {
+  color: #F0F4F8;
+  background: #0F1322;
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--hsr-color);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.team-verdict {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  border-left: 3px solid var(--hsr-color);
+  background: rgba(0, 229, 255, 0.06);
+}
+
+.team-members {
+  margin-bottom: 2rem;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.team-grid h3 {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.trait-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+.trait-cloud li {
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border-hud);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.trait-cloud li.is-shared {
+  color: #060812;
+  font-weight: 800;
+  border-color: var(--genshin-gold);
+  background: var(--genshin-gold);
+}
+
+/* =========================================
+   ABOUT (about.html)
+   ========================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2rem;
+}
+
+.info-panel p {
+  line-height: 1.7;
+}
+
+/* =========================================
+   FEEDBACK (feedback.html)
+   ========================================= */
+.feedback-form,
+.feedback-thanks {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.4rem;
+  border: none;
+}
+
+.form-field legend {
+  margin-bottom: 0.6rem;
+}
+
+.req,
+.opt {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.req {
+  color: #FF8A8A;
+}
+
+.rating-options,
+.check-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.rating-options label,
+.check-options label {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-hud);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+}
+
+.rating-options label:has(input:checked),
+.check-options label:has(input:checked) {
+  border-color: var(--hsr-color);
+  background: rgba(0, 229, 255, 0.1);
+}
+
+.rating-options input,
+.check-options input {
+  accent-color: var(--hsr-color);
+}
+
+.field-error {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #FF8A8A;
+}
+
+input[aria-invalid="true"] {
+  border-color: #FF8A8A;
+}
+
+.summary-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 1.5rem;
+  margin: 1.25rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border-hud);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.summary-list dt {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.feedback-thanks:focus {
+  outline: none;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 1000px) {
+  .picker-grid {
+    grid-template-columns: 1fr;
+  }
+  .team-slots {
+    grid-template-columns: 1fr 1fr;
+  }
+  .result-data,
+  .team-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .info-panel,
+  .result-section,
+  .quiz-q {
+    padding: 1.25rem;
+  }
+  .result-banner,
+  .match-card {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .result-sigil {
+    width: 96px;
+    height: 96px;
+  }
+  .res-portrait {
+    min-height: 200px;
+  }
+  .arch-lists,
+  .form-row,
+  .team-slots {
+    grid-template-columns: 1fr;
+  }
+  .arch-grid {
+    grid-template-columns: 1fr;
+  }
+  .pair-row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .pair-side {
+    width: 100%;
+  }
+  .quiz-q legend {
+    font-size: 1.1rem;
+  }
+  .quiz-count {
+    min-width: 0;
+  }
+  .summary-list {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+  .summary-list dd {
+    margin-bottom: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-q {
+    animation: none;
+  }
+  .picker-card {
+    transition: none;
+  }
+}
+
+/* =========================================
+   QUIZ EMBLEMS (quiz picker + quiz pages)
+   ========================================= */
+.quiz-emblem {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.picker-starrail .quiz-emblem {
+  filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.55));
+}
+
+.picker-genshin .quiz-emblem {
+  filter: drop-shadow(0 0 12px rgba(232, 194, 82, 0.55));
+}
+
+.picker-both .quiz-emblem {
+  filter: drop-shadow(0 0 12px rgba(201, 182, 255, 0.5));
+}
+
+.quiz-hero {
+  position: relative;
+}
+
+.quiz-hero-emblem {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 1rem;
+  object-fit: contain;
+}
+
+.theme-starrail .quiz-hero-emblem {
+  filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.6));
+}
+
+.theme-genshin .quiz-hero-emblem {
+  margin-left: auto;
+  margin-right: auto;
+  filter: drop-shadow(0 0 14px rgba(232, 194, 82, 0.6));
+}
+
+/* =========================================
+   DOWNLOADABLE RESULT CARD (results.html)
+   ========================================= */
+.card-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.result-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-hud);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.card-side {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .card-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.res-portrait.is-icon .res-mono {
+  display: none;
+}
+
+/* =========================================
+   HOME PAGE (index.html)
+   ========================================= */
+.home-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  min-height: 620px;
+  margin-bottom: 4rem;
+}
+
+.home-title {
+  margin: 0.75rem 0 1.25rem;
+  font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.grad-hsr {
+  background: linear-gradient(90deg, #7FE9FF, #8A7CFF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad-gi {
+  background: linear-gradient(90deg, #F6DA8B, #E8A93C);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: 'Cinzel', Georgia, serif;
+  text-transform: none;
+}
+
+.amp {
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.home-lead {
+  max-width: 560px;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: #C9D2E0;
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: 2.25rem;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  list-style: none;
+  border-top: 1px solid var(--border-hud);
+}
+
+.home-stats li {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.home-stats strong {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.home-stats span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---- orbiting character icons ---- */
+.home-orbit {
+  position: relative;
+  width: min(520px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.orbit-glow {
+  position: absolute;
+  inset: 30%;
+  width: 40%;
+  height: 40%;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 30px rgba(120, 160, 255, 0.5));
+  animation: orbit-spin 40s linear infinite reverse;
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  animation: orbit-spin 70s linear infinite;
+}
+
+.orbit-inner {
+  inset: 24%;
+  border-color: rgba(232, 194, 82, 0.2);
+  animation-duration: 50s;
+  animation-direction: reverse;
+}
+
+.orbit-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.orbit-slot img {
+  position: absolute;
+  left: -38px;
+  top: -38px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: #0B0E1C;
+  box-shadow: 0 0 0 4px rgba(6, 8, 18, 0.8), 0 10px 26px rgba(0, 0, 0, 0.6);
+  animation: orbit-spin 70s linear infinite reverse;
+}
+
+.orbit-inner .orbit-slot img {
+  left: -32px;
+  top: -32px;
+  width: 64px;
+  height: 64px;
+  border-color: rgba(232, 194, 82, 0.7);
+  animation-duration: 50s;
+  animation-direction: normal;
+}
+
+/* place 8 icons around the outer ring and 4 around the inner ring */
+.outer-1 { transform: rotate(0deg)   translateY(calc(-50cqw + 40px)); }
+.outer-2 { transform: rotate(45deg)  translateY(calc(-50cqw + 40px)); }
+.outer-3 { transform: rotate(90deg)  translateY(calc(-50cqw + 40px)); }
+.outer-4 { transform: rotate(135deg) translateY(calc(-50cqw + 40px)); }
+.outer-5 { transform: rotate(180deg) translateY(calc(-50cqw + 40px)); }
+.outer-6 { transform: rotate(225deg) translateY(calc(-50cqw + 40px)); }
+.outer-7 { transform: rotate(270deg) translateY(calc(-50cqw + 40px)); }
+.outer-8 { transform: rotate(315deg) translateY(calc(-50cqw + 40px)); }
+.inner-1 { transform: rotate(22deg)  translateY(-26cqw); }
+.inner-2 { transform: rotate(112deg) translateY(-26cqw); }
+.inner-3 { transform: rotate(202deg) translateY(-26cqw); }
+.inner-4 { transform: rotate(292deg) translateY(-26cqw); }
+
+/* keep each face upright: undo the slot's own angle */
+.outer-1 img { rotate: 0deg; }    .outer-2 img { rotate: -45deg; }
+.outer-3 img { rotate: -90deg; }  .outer-4 img { rotate: -135deg; }
+.outer-5 img { rotate: -180deg; } .outer-6 img { rotate: -225deg; }
+.outer-7 img { rotate: -270deg; } .outer-8 img { rotate: -315deg; }
+.inner-1 img { rotate: -22deg; }  .inner-2 img { rotate: -112deg; }
+.inner-3 img { rotate: -202deg; } .inner-4 img { rotate: -292deg; }
+
+.orbit-core {
+  position: absolute;
+  inset: 38%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+}
+
+.orbit-core img {
+  width: 46%;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.45));
+}
+
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* the ring itself spins; slots keep their own transform */
+.orbit-ring { transform-origin: 50% 50%; }
+
+.home-section {
+  margin-bottom: 4rem;
+}
+
+/* ---- two world cards ---- */
+.world-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+.world-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 420px;
+  padding: 2.25rem;
+  overflow: hidden;
+  color: var(--text-primary);
+  text-decoration: none;
+  border: 1px solid var(--border-hud);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.world-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+}
+
+.world-starrail::before {
+  background-image:
+    linear-gradient(180deg, rgba(8, 8, 30, 0.55), rgba(8, 8, 30, 0.95) 70%),
+    url("images/bg-starrail.jpg");
+}
+
+.world-genshin::before {
+  background-image:
+    linear-gradient(180deg, rgba(24, 18, 8, 0.45), rgba(20, 16, 10, 0.95) 70%),
+    url("images/bg-genshin.jpg");
+}
+
+.world-starrail {
+  clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
+}
+
+.world-genshin {
+  border: 1px solid rgba(232, 194, 82, 0.45);
+  border-radius: 22px;
+}
+
+.world-card:hover,
+.world-card:focus-visible {
+  transform: translateY(-6px);
+}
+
+.world-card:hover::before {
+  transform: scale(1.06);
+}
+
+.world-starrail:hover { border-color: var(--hsr-color); }
+.world-genshin:hover { box-shadow: 0 0 40px rgba(232, 194, 82, 0.25); }
+
+.world-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--hsr-color);
+}
+
+.world-genshin .world-kicker { color: var(--genshin-gold); }
+
+.world-card h3 {
+  font-size: 2.2rem;
+}
+
+.world-card p {
+  max-width: 460px;
+  line-height: 1.65;
+  color: #D2D9E4;
+}
+
+.world-symbols,
+.world-faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.world-symbols .sym-img,
+.world-symbols .icon {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+}
+
+.world-faces {
+  margin-top: auto;
+}
+
+.world-faces img {
+  width: 54px;
+  height: 54px;
+  margin-right: -14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: #0B0E1C;
+  transition: transform 0.2s ease;
+}
+
+.world-genshin .world-faces img { border-color: var(--genshin-gold); }
+
+.world-card:hover .world-faces img { margin-right: 4px; }
+
+.world-cta {
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ---- spotlight ---- */
+.spot-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.spot-head .section-headline {
+  flex: 1;
+}
+
+.spot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+.spot-card {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border: 1px solid var(--border-hud);
+  border-top: 3px solid var(--accent);
+  animation: quiz-in 0.4s ease;
+}
+
+.spot-card.theme-starrail {
+  background:
+    radial-gradient(circle at 0% 0%, var(--accent-soft), transparent 60%),
+    rgba(8, 10, 24, 0.9);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+.spot-card.theme-genshin {
+  background:
+    radial-gradient(circle at 0% 0%, var(--accent-soft), transparent 60%),
+    rgba(20, 18, 14, 0.92);
+  border-radius: 18px;
+  border-color: rgba(232, 194, 82, 0.35);
+  border-top: 3px solid var(--accent);
+}
+
+.spot-pic {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 8px var(--accent-soft);
+  overflow: hidden;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.spot-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spot-body {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  justify-items: start;
+}
+
+.spot-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.spot-name {
+  font-size: 1.7rem;
+}
+
+.spot-meta {
+  font-size: 0.85rem;
+  color: var(--genshin-gold);
+}
+
+.spot-body .cp-traits {
+  margin: 0.25rem 0;
+}
+
+.spot-match {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+  color: #D2D9E4;
+}
+
+/* ---- steps ---- */
+.home-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.home-steps li {
+  position: relative;
+  padding: 2rem;
+  border: 1px solid var(--border-hud);
+  background: rgba(15, 19, 34, 0.8);
+}
+
+.step-num {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 2.4rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #7FE9FF, #E8C252);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-steps h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.home-steps p {
+  line-height: 1.6;
+  color: #C9D2E0;
+}
+
+/* ---- explore tiles ---- */
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  list-style: none;
+}
+
+.explore-tile {
+  display: grid;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.5rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  border: 1px solid var(--border-hud);
+  border-left: 3px solid var(--accent);
+  background: rgba(15, 19, 34, 0.82);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.explore-tile:hover,
+.explore-tile:focus-visible {
+  background: var(--accent-soft);
+  transform: translateY(-3px);
+}
+
+.explore-tile span:last-child {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.explore-sym .sym-img,
+.explore-sym .icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 0.4rem;
+  color: var(--accent);
+}
+
+@media (max-width: 1000px) {
+  .home-hero,
+  .world-grid,
+  .spot-grid,
+  .home-steps {
+    grid-template-columns: 1fr;
+  }
+  .explore-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .home-orbit {
+    width: min(420px, 100%);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-stats {
+    grid-template-columns: repeat(2, auto);
+    gap: 1.25rem 2rem;
+  }
+  .spot-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+  .orbit-slot img {
+    left: -26px;
+    top: -26px;
+    width: 52px;
+    height: 52px;
+  }
+  .orbit-inner .orbit-slot img {
+    left: -22px;
+    top: -22px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-slot img,
+  .orbit-glow {
+    animation: none;
+  }
+}
+
+/* =========================================
+   COMMENTS (feedback.html)
+   ========================================= */
+.comments-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.comments-box {
+  min-height: 220px;
+}
+
+.comments-guide {
+  position: sticky;
+  top: 120px;
+}
+
+@media (max-width: 900px) {
+  .comments-layout {
+    grid-template-columns: 1fr;
+  }
+  .comments-guide {
+    position: static;
+  }
+}

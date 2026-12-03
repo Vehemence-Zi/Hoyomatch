@@ -1,0 +1,162 @@
+/* =========================================
+   HONKAI: STAR RAIL THEME — cosmic / galaxy
+   Used by starrail.html (and the HSR parts of the quiz later)
+   ========================================= */
+
+/* Background art: fixed behind the page and faded into the dark theme
+   (a ::before layer instead of background-attachment: fixed, which phones ignore) */
+body.theme-starrail {
+  background-color: #04060E;
+}
+
+body.theme-starrail::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(4, 6, 14, 0.25) 0%, rgba(4, 6, 14, 0.6) 45%, rgba(4, 6, 14, 0.9) 100%),
+    radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(4, 6, 14, 0.7) 100%),
+    url("images/bg-starrail.jpg") 62% center / cover no-repeat;
+}
+
+.theme-starrail .brand-badge {
+  background: var(--hsr-color);
+  color: #000000;
+}
+
+/* Path accent colors */
+.path-destruction  { --accent: #FF5A5A; --accent-soft: rgba(255, 90, 90, 0.15); }
+.path-hunt         { --accent: #00F0FF; --accent-soft: rgba(0, 240, 255, 0.14); }
+.path-erudition    { --accent: #9B7BFF; --accent-soft: rgba(155, 123, 255, 0.16); }
+.path-harmony      { --accent: #FFB834; --accent-soft: rgba(255, 184, 52, 0.15); }
+.path-nihility     { --accent: #C056FF; --accent-soft: rgba(192, 86, 255, 0.16); }
+.path-preservation { --accent: #4D94FF; --accent-soft: rgba(77, 148, 255, 0.16); }
+.path-abundance    { --accent: #38EF7D; --accent-soft: rgba(56, 239, 125, 0.14); }
+.path-remembrance  { --accent: #A8D8FF; --accent-soft: rgba(168, 216, 255, 0.15); }
+.path-elation      { --accent: #FF6FCF; --accent-soft: rgba(255, 111, 207, 0.15); }
+
+/* Combat type icon colors on character cards */
+.type-physical .icon  { color: #D6D6D6; }
+.type-fire .icon      { color: #F84F36; }
+.type-ice .icon       { color: #47C7FD; }
+.type-lightning .icon { color: #D872F2; }
+.type-wind .icon      { color: #61CF93; }
+.type-quantum .icon   { color: #8B8BFF; }
+.type-imaginary .icon { color: #F4D258; }
+
+/* Hexagon frames for Path symbols */
+.theme-starrail .overview-sigil,
+.theme-starrail .dossier-sigil {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  border: none;
+}
+
+/* Hero: angled HUD panel with a slowly turning orbit ring */
+.theme-starrail .page-hero {
+  background: linear-gradient(120deg, rgba(93, 63, 211, 0.25), rgba(0, 229, 255, 0.05)), rgba(8, 12, 24, 0.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
+}
+
+.theme-starrail .page-hero::before {
+  content: "";
+  position: absolute;
+  top: -140px;
+  right: -110px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 229, 255, 0.3);
+  box-shadow: 0 0 0 45px rgba(0, 229, 255, 0.03), 0 0 0 100px rgba(155, 123, 255, 0.035);
+  animation: orbit 90s linear infinite;
+  pointer-events: none;
+}
+
+.theme-starrail .page-hero::after {
+  content: "";
+  position: absolute;
+  top: 90px;
+  right: 300px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hsr-color);
+  box-shadow: 0 0 14px 3px rgba(0, 229, 255, 0.6);
+  pointer-events: none;
+}
+
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+.theme-starrail .page-tagline {
+  color: var(--hsr-color);
+}
+
+.theme-starrail .page-title {
+  background: linear-gradient(90deg, #FFFFFF 30%, #9FEFFF 70%, #B9A4FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.theme-starrail .hero-stats li {
+  background: rgba(0, 229, 255, 0.05);
+  border-color: rgba(0, 229, 255, 0.22);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+/* Angled sci-fi panels */
+.theme-starrail .overview-card {
+  background: rgba(11, 16, 30, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 229, 255, 0.14);
+  border-left: 5px solid var(--accent);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+.theme-starrail .overview-card:hover {
+  background: linear-gradient(135deg, var(--accent-soft), transparent 70%), rgba(11, 16, 30, 0.92);
+  border-color: var(--accent);
+}
+
+.theme-starrail .btn-dossier,
+.theme-starrail .link-roster,
+.theme-starrail .roster-search input {
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+.theme-starrail .roster-heading {
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+}
+
+.theme-starrail .char-card {
+  background: rgba(10, 14, 28, 0.85);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+/* Hexagon monogram */
+.theme-starrail .char-mono {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+}
+
+.theme-starrail .dossier-box {
+  background: #0B1020;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-left: 6px solid var(--accent);
+  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+}
+
+.theme-starrail .cp-box {
+  background: #0B1020;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-top: 4px solid var(--accent);
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+
+.theme-starrail .cp-mono {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+  border: none;
+}

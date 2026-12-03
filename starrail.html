@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HoyoMatch | Honkai: Star Rail Paths</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-starrail.css">
+</head>
+<body class="theme-starrail" data-game="starrail">
+
+  <!-- Original Path / Element symbols, reused with <use href="#i-name"> -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-destruction" viewBox="0 0 24 24"><path d="M12 2v13"/><path d="M8.5 6h7"/><path d="M12 15l-2 3h4z"/><path d="M4 21l3.5-3.5M20 21l-3.5-3.5M2.5 13.5h3.5M21.5 13.5H18"/></symbol>
+    <symbol id="i-hunt" viewBox="0 0 24 24"><circle cx="13" cy="11" r="7.5"/><circle cx="13" cy="11" r="3"/><path d="M2.5 21.5L13 11"/><path d="M2.5 21.5h4.5M2.5 21.5V17"/></symbol>
+    <symbol id="i-erudition" viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1 9 1v13c-3-2-6-2.2-9-1z"/><path d="M21 5.5c-3-1.2-6-1-9 1v13c3-2 6-2.2 9-1z"/><path d="M12 2.5v1.5"/></symbol>
+    <symbol id="i-harmony" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><circle cx="8" cy="15" r="4.5"/><circle cx="16" cy="15" r="4.5"/></symbol>
+    <symbol id="i-nihility" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="14.5" cy="9.5" r="5.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-preservation" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9-8 11c-4.6-2-8-6-8-11V5z"/><path d="M12 7v9M8 11h8"/></symbol>
+    <symbol id="i-abundance" viewBox="0 0 24 24"><path d="M12 11c-2.5-2.5-2.5-6 0-8.5c2.5 2.5 2.5 6 0 8.5z"/><path d="M12 13c2.5 2.5 2.5 6 0 8.5c-2.5-2.5-2.5-6 0-8.5z"/><path d="M11 12c-2.5 2.5-6 2.5-8.5 0c2.5-2.5 6-2.5 8.5 0z"/><path d="M13 12c2.5-2.5 6-2.5 8.5 0c-2.5 2.5-6 2.5-8.5 0z"/></symbol>
+    <symbol id="i-remembrance" viewBox="0 0 24 24"><path d="M20.5 3.5C12 4 6 10 5 19.5"/><path d="M20.5 3.5c0 6.5-5 11.5-11.5 12.5"/><path d="M12.5 9.5l-3 1M15 7.5l-2 .5"/><path d="M5 19.5l-2 2"/></symbol>
+    <symbol id="i-elation" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 10q1.5-2 3 0M13.5 10q1.5-2 3 0"/><path d="M7 14q5 5.5 10 0z"/></symbol>
+    <symbol id="i-physical" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2c1.2 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.8-5 3-6c0 2 1 3.2 2.2 3.2C11 7.5 10 5 12 2z"/></symbol>
+    <symbol id="i-ice" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 3.8l3 2l3-2M9 20.2l3-2l3 2"/></symbol>
+    <symbol id="i-lightning" viewBox="0 0 24 24"><path d="M13.5 2L5 13.5h6.5L10 22l9-11.5h-6.5z"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></symbol>
+    <symbol id="i-quantum" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-imaginary" viewBox="0 0 24 24"><path d="M12 5l3.5 7L12 19l-3.5-7z"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2l1.8 1.8M18 18l1.8 1.8M19.8 4.2L18 6M6 18l-1.8 1.8"/></symbol>
+  </svg>
+
+  <header>
+    <div class="brand-wrapper">
+      <div class="brand-badge">HSR // ASTRAL</div>
+      <div class="brand-title">Hoyo<span>Match</span></div>
+    </div>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="index.html">
+            <img class="nav-thumb" src="images/nav-home.png" alt="Home icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 01</span>
+              <span class="nav-name">Command</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="starrail.html" class="active" aria-current="page">
+            <img class="nav-thumb" src="images/nav-starrail.png" alt="Honkai: Star Rail icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 02</span>
+              <span class="nav-name">Astral Paths</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="genshin.html">
+            <img class="nav-thumb" src="images/nav-genshin.png" alt="Genshin Impact icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 03</span>
+              <span class="nav-name">Teyvat Codex</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="quiz.html">
+            <img class="nav-thumb" src="images/nav-quiz.png" alt="Quiz icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 04</span>
+              <span class="nav-name">Assessment</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item nav-more">
+          <details>
+            <summary>
+              <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="nav-label">
+                <span class="nav-tag">Nav 05</span>
+                <span class="nav-name">More</span>
+              </span>
+            </summary>
+            <ul class="nav-dropdown">
+            <li><a href="archetypes.html">Archetypes</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="team.html">Team Builder</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="feedback.html">Terminal Log (Comments)</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-viewport">
+
+    <section class="page-hero" aria-labelledby="page-title">
+      <span class="page-tagline">Astral Express Archive</span>
+      <h1 class="page-title" id="page-title">The Nine Paths</h1>
+      <p class="page-desc">Every Pathstrider follows the will of an Aeon. Open a Path's dossier to learn its doctrine, then click any character for their full profile.</p>
+      <ul class="hero-stats">
+        <li><strong>94</strong> Playable Pathstriders</li>
+        <li><strong>9</strong> Aeons</li>
+        <li><strong>v4.7</strong> Roster version</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="overview-heading">
+      <h2 class="section-headline" id="overview-heading">Choose a Path</h2>
+      <ul class="overview-grid">
+        <li>
+          <article class="overview-card path-destruction">
+            <span class="overview-sigil"><span class="sym" data-sym="destruction"><img class="sym-img" src="images/icons/destruction.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-destruction"/></svg></span></span>
+            <h3>The Destruction</h3>
+            <p class="overview-sub">Aeon: <strong>Nanook</strong></p>
+            <span class="overview-badge">All-Rounder</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="destruction">Open dossier</button>
+              <a class="link-roster" href="#roster-destruction">15 Pathstriders &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card path-hunt">
+            <span class="overview-sigil"><span class="sym" data-sym="hunt"><img class="sym-img" src="images/icons/hunt.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hunt"/></svg></span></span>
+            <h3>The Hunt</h3>
+            <p class="overview-sub">Aeon: <strong>Lan</strong></p>
+            <span class="overview-badge">Single Target</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="hunt">Open dossier</button>
+              <a class="link-roster" href="#roster-hunt">12 Pathstriders &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card path-erudition">
+            <span class="overview-sigil"><span class="sym" data-sym="erudition"><img class="sym-img" src="images/icons/erudition.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-erudition"/></svg></span></span>
+            <h3>The Erudition</h3>
+            <p class="overview-sub">Aeon: <strong>Nous</strong></p>
+            <span class="overview-badge">Multi-Target</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="erudition">Open dossier</button>
+              <a class="link-roster" href="#roster-erudition">12 Pathstriders &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card path-harmony">
+            <span class="overview-sigil"><span class="sym" data-sym="harmony"><img class="sym-img" src="images/icons/harmony.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-harmony"/></svg></span></span>
+            <h3>The Harmony</h3>
+            <p class="overview-sub">Aeon: <strong>Xipe</strong></p>
+            <span class="overview-badge">Support / Buffs</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="harmony">Open dossier</button>
+              <a class="link-roster" href="#roster-harmony">12 Pathstriders &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card path-nihility">
+            <span class="overview-sigil"><span class="sym" data-sym="nihility"><img class="sym-img" src="images/icons/nihility.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-nihility"/></svg></span></span>
+            <h3>The Nihility</h3>
+            <p class="overview-sub">Aeon: <strong>IX</strong></p>
+            <span class="overview-badge">Debuff / DoT</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="nihility">Open dossier</button>
+              <a class="link-roster" href="#roster-nihility">15 Pathstriders &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card path-preservation">
+            <span class="overview-sigil"><span class="sym" data-sym="preservation"><img class="sym-img" src="images/icons/preservation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-preservation"/></svg></span></span>
+            <h3>The Preservation</h3>
+            <p class="overview-sub">Aeon: <strong>Qlipoth</strong></p>
+            <span class="overview-badge">Shields / Defense</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="preservation">Open dossier</button>
+              <a class="link-roster" href="#roster-preservation">6 Pathstriders &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card path-abundance">
+            <span class="overview-sigil"><span class="sym" data-sym="abundance"><img class="sym-img" src="images/icons/abundance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-abundance"/></svg></span></span>
+            <h3>The Abundance</h3>
+            <p class="overview-sub">Aeon: <strong>Yaoshi</strong></p>
+            <span class="overview-badge">Healing / Sustain</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="abundance">Open dossier</button>
+              <a class="link-roster" href="#roster-abundance">7 Pathstriders &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card path-remembrance">
+            <span class="overview-sigil"><span class="sym" data-sym="remembrance"><img class="sym-img" src="images/icons/remembrance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-remembrance"/></svg></span></span>
+            <h3>The Remembrance</h3>
+            <p class="overview-sub">Aeon: <strong>Fuli</strong></p>
+            <span class="overview-badge">Memosprite Summons</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="remembrance">Open dossier</button>
+              <a class="link-roster" href="#roster-remembrance">7 Pathstriders &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card path-elation">
+            <span class="overview-sigil"><span class="sym" data-sym="elation"><img class="sym-img" src="images/icons/elation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-elation"/></svg></span></span>
+            <h3>The Elation</h3>
+            <p class="overview-sub">Aeon: <strong>Aha</strong></p>
+            <span class="overview-badge">Elation Skills</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="elation">Open dossier</button>
+              <a class="link-roster" href="#roster-elation">8 Pathstriders &darr;</a>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="roster-heading">
+      <h2 class="section-headline" id="roster-heading">Pathstrider Roster</h2>
+      <p class="roster-intro">Click any character to open their profile. Characters with more than one form (like the Trailblazer, March 7th and Dan Heng) appear under each Path they walk.</p>
+
+      <div class="roster-tools">
+        <div class="roster-search">
+          <label for="roster-search">Search by name or combat type</label>
+          <input type="search" id="roster-search" placeholder="e.g. Acheron or Quantum" autocomplete="off">
+        </div>
+        <p class="roster-status" id="roster-status" aria-live="polite">94 characters</p>
+      </div>
+
+      <section class="roster-group path-destruction" id="roster-destruction" aria-labelledby="roster-destruction-title">
+        <h3 class="roster-heading" id="roster-destruction-title">
+          <span class="roster-name"><span class="sym" data-sym="destruction"><img class="sym-img" src="images/icons/small/destruction.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-destruction"/></svg></span>The Destruction</span>
+          <span class="roster-count">15</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="arlan lightning">
+            <button class="char-card" type="button" data-char="arlan" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AR<img class="char-icon" src="images/characters/starrail/arlan.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/a/a9/Character_Arlan_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Arlan_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Arlan</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="blade wind">
+            <button class="char-card" type="button" data-char="blade" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">BL<img class="char-icon" src="images/characters/starrail/blade.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/9/90/Character_Blade_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Blade_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Blade</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="clara physical">
+            <button class="char-card" type="button" data-char="clara" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CL<img class="char-icon" src="images/characters/starrail/clara.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/a/a4/Character_Clara_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Clara_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Clara</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="dan heng • imbibitor lunae imaginary">
+            <button class="char-card" type="button" data-char="dan-heng-imbibitor-lunae" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">DH<img class="char-icon" src="images/characters/starrail/dan-heng-imbibitor-lunae.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/2/2a/Character_Dan_Heng_%E2%80%A2_Imbibitor_Lunae_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Dan_Heng_%E2%80%A2_Imbibitor_Lunae_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Dan Heng • Imbibitor Lunae</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="firefly fire">
+            <button class="char-card" type="button" data-char="firefly" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">FI<img class="char-icon" src="images/characters/starrail/firefly.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/9/9e/Character_Firefly_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Firefly_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Firefly</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="gilgamesh lightning">
+            <button class="char-card" type="button" data-char="gilgamesh" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">GI<img class="char-icon" src="images/characters/starrail/gilgamesh.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/d/d6/Character_Gilgamesh_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Gilgamesh_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Gilgamesh</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="hook fire">
+            <button class="char-card" type="button" data-char="hook" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">HO<img class="char-icon" src="images/characters/starrail/hook.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/d/d5/Character_Hook_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Hook_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Hook</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="jingliu ice">
+            <button class="char-card" type="button" data-char="jingliu" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">JI<img class="char-icon" src="images/characters/starrail/jingliu.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/f/f9/Character_Jingliu_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Jingliu_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Jingliu</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="misha ice">
+            <button class="char-card" type="button" data-char="misha" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">MI<img class="char-icon" src="images/characters/starrail/misha.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/4/4d/Character_Misha_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Misha_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Misha</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="mydei imaginary">
+            <button class="char-card" type="button" data-char="mydei" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">MY<img class="char-icon" src="images/characters/starrail/mydei.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/8/89/Character_Mydei_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Mydei_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Mydei</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="phainon physical">
+            <button class="char-card" type="button" data-char="phainon" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">PH<img class="char-icon" src="images/characters/starrail/phainon.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/e/ef/Character_Phainon_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Phainon_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Phainon</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="saber wind">
+            <button class="char-card" type="button" data-char="saber" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SA<img class="char-icon" src="images/characters/starrail/saber.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/4/43/Character_Saber_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Saber_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Saber</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="trailblazer (destruction) physical">
+            <button class="char-card" type="button" data-char="trailblazer-destruction" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TD<img class="char-icon" src="images/characters/starrail/trailblazer-destruction.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/8/89/Character_Trailblazer_(Destruction)_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Trailblazer_(Destruction)_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Trailblazer (Destruction)</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="xueyi quantum">
+            <button class="char-card" type="button" data-char="xueyi" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">XU<img class="char-icon" src="images/characters/starrail/xueyi.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/2/23/Character_Xueyi_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Xueyi_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Xueyi</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="yunli physical">
+            <button class="char-card" type="button" data-char="yunli" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">YU<img class="char-icon" src="images/characters/starrail/yunli.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/4/43/Character_Yunli_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Yunli_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Yunli</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group path-hunt" id="roster-hunt" aria-labelledby="roster-hunt-title">
+        <h3 class="roster-heading" id="roster-hunt-title">
+          <span class="roster-name"><span class="sym" data-sym="hunt"><img class="sym-img" src="images/icons/small/hunt.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hunt"/></svg></span>The Hunt</span>
+          <span class="roster-count">12</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="archer quantum">
+            <button class="char-card" type="button" data-char="archer" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AR<img class="char-icon" src="images/characters/starrail/archer.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/8/8f/Character_Archer_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Archer_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Archer</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="ashveil lightning">
+            <button class="char-card" type="button" data-char="ashveil" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AS<img class="char-icon" src="images/characters/starrail/ashveil.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/8/88/Character_Ashveil_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Ashveil_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Ashveil</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="boothill physical">
+            <button class="char-card" type="button" data-char="boothill" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">BO<img class="char-icon" src="images/characters/starrail/boothill.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/7/78/Character_Boothill_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Boothill_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Boothill</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="dan heng wind">
+            <button class="char-card" type="button" data-char="dan-heng" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">DH<img class="char-icon" src="images/characters/starrail/dan-heng.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/1/1a/Character_Dan_Heng_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Dan_Heng_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Dan Heng</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="dr. ratio imaginary">
+            <button class="char-card" type="button" data-char="dr-ratio" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">DR<img class="char-icon" src="images/characters/starrail/dr-ratio.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/4/47/Character_Dr._Ratio_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Dr._Ratio_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Dr. Ratio</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="feixiao wind">
+            <button class="char-card" type="button" data-char="feixiao" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">FE<img class="char-icon" src="images/characters/starrail/feixiao.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/7/75/Character_Feixiao_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Feixiao_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Feixiao</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="march 7th (hunt) imaginary">
+            <button class="char-card" type="button" data-char="march-7th-hunt" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">M7<img class="char-icon" src="images/characters/starrail/march-7th-hunt.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/7/7b/Character_March_7th_(The_Hunt)_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_March_7th_(The_Hunt)_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">March 7th (Hunt)</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="moze lightning">
+            <button class="char-card" type="button" data-char="moze" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">MO<img class="char-icon" src="images/characters/starrail/moze.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/2/25/Character_Moze_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Moze_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Moze</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="seele quantum">
+            <button class="char-card" type="button" data-char="seele" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SE<img class="char-icon" src="images/characters/starrail/seele.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/9/9a/Character_Seele_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Seele_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Seele</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="sushang physical">
+            <button class="char-card" type="button" data-char="sushang" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SU<img class="char-icon" src="images/characters/starrail/sushang.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/9/97/Character_Sushang_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Sushang_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Sushang</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="topaz &amp; numby fire">
+            <button class="char-card" type="button" data-char="topaz-and-numby" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TN<img class="char-icon" src="images/characters/starrail/topaz-and-numby.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/8/89/Character_Topaz_%26_Numby_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Topaz_%26_Numby_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Topaz &amp; Numby</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="yanqing ice">
+            <button class="char-card" type="button" data-char="yanqing" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">YA<img class="char-icon" src="images/characters/starrail/yanqing.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/5/57/Character_Yanqing_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Yanqing_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Yanqing</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group path-erudition" id="roster-erudition" aria-labelledby="roster-erudition-title">
+        <h3 class="roster-heading" id="roster-erudition-title">
+          <span class="roster-name"><span class="sym" data-sym="erudition"><img class="sym-img" src="images/icons/small/erudition.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-erudition"/></svg></span>The Erudition</span>
+          <span class="roster-count">12</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="anaxa wind">
+            <button class="char-card" type="button" data-char="anaxa" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AN<img class="char-icon" src="images/characters/starrail/anaxa.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/f/f0/Character_Anaxa_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Anaxa_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Anaxa</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="argenti physical">
+            <button class="char-card" type="button" data-char="argenti" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AR<img class="char-icon" src="images/characters/starrail/argenti.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/c/c0/Character_Argenti_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Argenti_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Argenti</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="herta ice">
+            <button class="char-card" type="button" data-char="herta" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">HE<img class="char-icon" src="images/characters/starrail/herta.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/b/bf/Character_Herta_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Herta_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Herta</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="himeko fire">
+            <button class="char-card" type="button" data-char="himeko" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">HI<img class="char-icon" src="images/characters/starrail/himeko.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/0/00/Character_Himeko_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Himeko_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Himeko</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="himeko • nova fire">
+            <button class="char-card" type="button" data-char="himeko-nova" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">HN<img class="char-icon" src="images/characters/starrail/himeko-nova.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/8/80/Character_Himeko_%E2%80%A2_Nova_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Himeko_%E2%80%A2_Nova_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Himeko • Nova</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="jade quantum">
+            <button class="char-card" type="button" data-char="jade" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">JA<img class="char-icon" src="images/characters/starrail/jade.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/f/fd/Character_Jade_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Jade_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Jade</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="jing yuan lightning">
+            <button class="char-card" type="button" data-char="jing-yuan" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">JY<img class="char-icon" src="images/characters/starrail/jing-yuan.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/8/88/Character_Jing_Yuan_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Jing_Yuan_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Jing Yuan</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="qingque quantum">
+            <button class="char-card" type="button" data-char="qingque" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">QI<img class="char-icon" src="images/characters/starrail/qingque.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/2/2e/Character_Qingque_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Qingque_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Qingque</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="rappa imaginary">
+            <button class="char-card" type="button" data-char="rappa" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">RA<img class="char-icon" src="images/characters/starrail/rappa.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/8/84/Character_Rappa_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Rappa_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Rappa</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="rin tohsaka quantum">
+            <button class="char-card" type="button" data-char="rin-tohsaka" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">RT<img class="char-icon" src="images/characters/starrail/rin-tohsaka.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/f/f8/Character_Rin_Tohsaka_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Rin_Tohsaka_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Rin Tohsaka</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="serval lightning">
+            <button class="char-card" type="button" data-char="serval" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SE<img class="char-icon" src="images/characters/starrail/serval.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/7/7c/Character_Serval_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Serval_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Serval</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="the herta ice">
+            <button class="char-card" type="button" data-char="the-herta" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TH<img class="char-icon" src="images/characters/starrail/the-herta.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/3/39/Character_The_Herta_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_The_Herta_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">The Herta</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group path-harmony" id="roster-harmony" aria-labelledby="roster-harmony-title">
+        <h3 class="roster-heading" id="roster-harmony-title">
+          <span class="roster-name"><span class="sym" data-sym="harmony"><img class="sym-img" src="images/icons/small/harmony.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-harmony"/></svg></span>The Harmony</span>
+          <span class="roster-count">12</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="asta fire">
+            <button class="char-card" type="button" data-char="asta" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AS<img class="char-icon" src="images/characters/starrail/asta.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/9/9f/Character_Asta_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Asta_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Asta</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="bronya wind">
+            <button class="char-card" type="button" data-char="bronya" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">BR<img class="char-icon" src="images/characters/starrail/bronya.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/0/0f/Character_Bronya_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Bronya_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Bronya</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="cerydra wind">
+            <button class="char-card" type="button" data-char="cerydra" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CE<img class="char-icon" src="images/characters/starrail/cerydra.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/c/c9/Character_Cerydra_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Cerydra_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Cerydra</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="hanya physical">
+            <button class="char-card" type="button" data-char="hanya" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">HA<img class="char-icon" src="images/characters/starrail/hanya.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/9/99/Character_Hanya_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Hanya_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Hanya</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="robin physical">
+            <button class="char-card" type="button" data-char="robin" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">RO<img class="char-icon" src="images/characters/starrail/robin.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/7/72/Character_Robin_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Robin_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Robin</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="ruan mei ice">
+            <button class="char-card" type="button" data-char="ruan-mei" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">RM<img class="char-icon" src="images/characters/starrail/ruan-mei.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/1/16/Character_Ruan_Mei_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Ruan_Mei_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Ruan Mei</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="sparkle quantum">
+            <button class="char-card" type="button" data-char="sparkle" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SP<img class="char-icon" src="images/characters/starrail/sparkle.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/6/6b/Character_Sparkle_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Sparkle_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Sparkle</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="sunday imaginary">
+            <button class="char-card" type="button" data-char="sunday" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SU<img class="char-icon" src="images/characters/starrail/sunday.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/3/38/Character_Sunday_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Sunday_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Sunday</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="tingyun lightning">
+            <button class="char-card" type="button" data-char="tingyun" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TI<img class="char-icon" src="images/characters/starrail/tingyun.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/4/4f/Character_Tingyun_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Tingyun_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Tingyun</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="trailblazer (harmony) imaginary">
+            <button class="char-card" type="button" data-char="trailblazer-harmony" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TH<img class="char-icon" src="images/characters/starrail/trailblazer-harmony.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/f/fd/Character_Trailblazer_(Harmony)_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Trailblazer_(Harmony)_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Trailblazer (Harmony)</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="tribbie quantum">
+            <button class="char-card" type="button" data-char="tribbie" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TR<img class="char-icon" src="images/characters/starrail/tribbie.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/f/f3/Character_Tribbie_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Tribbie_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Tribbie</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="yukong imaginary">
+            <button class="char-card" type="button" data-char="yukong" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">YU<img class="char-icon" src="images/characters/starrail/yukong.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/3/32/Character_Yukong_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Yukong_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Yukong</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group path-nihility" id="roster-nihility" aria-labelledby="roster-nihility-title">
+        <h3 class="roster-heading" id="roster-nihility-title">
+          <span class="roster-name"><span class="sym" data-sym="nihility"><img class="sym-img" src="images/icons/small/nihility.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-nihility"/></svg></span>The Nihility</span>
+          <span class="roster-count">15</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="acheron lightning">
+            <button class="char-card" type="button" data-char="acheron" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AC<img class="char-icon" src="images/characters/starrail/acheron.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/2/24/Character_Acheron_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Acheron_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Acheron</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="black swan wind">
+            <button class="char-card" type="button" data-char="black-swan" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">BS<img class="char-icon" src="images/characters/starrail/black-swan.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/9/90/Character_Black_Swan_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Black_Swan_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Black Swan</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="cipher quantum">
+            <button class="char-card" type="button" data-char="cipher" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CI<img class="char-icon" src="images/characters/starrail/cipher.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/9/99/Character_Cipher_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Cipher_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Cipher</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="fugue fire">
+            <button class="char-card" type="button" data-char="fugue" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">FU<img class="char-icon" src="images/characters/starrail/fugue.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/c/c0/Character_Fugue_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Fugue_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Fugue</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="guinaifen fire">
+            <button class="char-card" type="button" data-char="guinaifen" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">GU<img class="char-icon" src="images/characters/starrail/guinaifen.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/9/98/Character_Guinaifen_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Guinaifen_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Guinaifen</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="hysilens physical">
+            <button class="char-card" type="button" data-char="hysilens" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">HY<img class="char-icon" src="images/characters/starrail/hysilens.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/1/19/Character_Hysilens_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Hysilens_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Hysilens</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="jiaoqiu fire">
+            <button class="char-card" type="button" data-char="jiaoqiu" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">JI<img class="char-icon" src="images/characters/starrail/jiaoqiu.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/4/48/Character_Jiaoqiu_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Jiaoqiu_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Jiaoqiu</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="kafka lightning">
+            <button class="char-card" type="button" data-char="kafka" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KA<img class="char-icon" src="images/characters/starrail/kafka.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/8/8c/Character_Kafka_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Kafka_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Kafka</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="luka physical">
+            <button class="char-card" type="button" data-char="luka" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LU<img class="char-icon" src="images/characters/starrail/luka.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/c/c7/Character_Luka_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Luka_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Luka</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="mortenax blade fire">
+            <button class="char-card" type="button" data-char="mortenax-blade" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">MB<img class="char-icon" src="images/characters/starrail/mortenax-blade.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/4/4a/Character_Mortenax_Blade_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Mortenax_Blade_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Mortenax Blade</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="pela ice">
+            <button class="char-card" type="button" data-char="pela" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">PE<img class="char-icon" src="images/characters/starrail/pela.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/c/c2/Character_Pela_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Pela_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Pela</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="sampo wind">
+            <button class="char-card" type="button" data-char="sampo" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SA<img class="char-icon" src="images/characters/starrail/sampo.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/5/53/Character_Sampo_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Sampo_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Sampo</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="silver wolf quantum">
+            <button class="char-card" type="button" data-char="silver-wolf" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SW<img class="char-icon" src="images/characters/starrail/silver-wolf.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/a/a3/Character_Silver_Wolf_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Silver_Wolf_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Silver Wolf</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="the dahlia fire">
+            <button class="char-card" type="button" data-char="the-dahlia" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TD<img class="char-icon" src="images/characters/starrail/the-dahlia.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/7/71/Character_The_Dahlia_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_The_Dahlia_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">The Dahlia</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="welt imaginary">
+            <button class="char-card" type="button" data-char="welt" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">WE<img class="char-icon" src="images/characters/starrail/welt.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/1/11/Character_Welt_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Welt_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Welt</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group path-preservation" id="roster-preservation" aria-labelledby="roster-preservation-title">
+        <h3 class="roster-heading" id="roster-preservation-title">
+          <span class="roster-name"><span class="sym" data-sym="preservation"><img class="sym-img" src="images/icons/small/preservation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-preservation"/></svg></span>The Preservation</span>
+          <span class="roster-count">6</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="aventurine imaginary">
+            <button class="char-card" type="button" data-char="aventurine" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AV<img class="char-icon" src="images/characters/starrail/aventurine.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/d/da/Character_Aventurine_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Aventurine_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Aventurine</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="dan heng • permansor terrae physical">
+            <button class="char-card" type="button" data-char="dan-heng-permansor-terrae" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">DH<img class="char-icon" src="images/characters/starrail/dan-heng-permansor-terrae.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/f/fc/Character_Dan_Heng_%E2%80%A2_Permansor_Terrae_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Dan_Heng_%E2%80%A2_Permansor_Terrae_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Dan Heng • Permansor Terrae</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="fu xuan quantum">
+            <button class="char-card" type="button" data-char="fu-xuan" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">FX<img class="char-icon" src="images/characters/starrail/fu-xuan.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/1/1a/Character_Fu_Xuan_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Fu_Xuan_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Fu Xuan</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="gepard ice">
+            <button class="char-card" type="button" data-char="gepard" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">GE<img class="char-icon" src="images/characters/starrail/gepard.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/7/75/Character_Gepard_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Gepard_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Gepard</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="march 7th ice">
+            <button class="char-card" type="button" data-char="march-7th" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">M7<img class="char-icon" src="images/characters/starrail/march-7th.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/d/d3/Character_March_7th_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_March_7th_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">March 7th</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="trailblazer (preservation) fire">
+            <button class="char-card" type="button" data-char="trailblazer-preservation" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TP<img class="char-icon" src="images/characters/starrail/trailblazer-preservation.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/c/c3/Character_Trailblazer_(Preservation)_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Trailblazer_(Preservation)_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Trailblazer (Preservation)</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group path-abundance" id="roster-abundance" aria-labelledby="roster-abundance-title">
+        <h3 class="roster-heading" id="roster-abundance-title">
+          <span class="roster-name"><span class="sym" data-sym="abundance"><img class="sym-img" src="images/icons/small/abundance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-abundance"/></svg></span>The Abundance</span>
+          <span class="roster-count">7</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="bailu lightning">
+            <button class="char-card" type="button" data-char="bailu" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">BA<img class="char-icon" src="images/characters/starrail/bailu.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/4/47/Character_Bailu_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Bailu_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Bailu</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="gallagher fire">
+            <button class="char-card" type="button" data-char="gallagher" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">GA<img class="char-icon" src="images/characters/starrail/gallagher.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/1/12/Character_Gallagher_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Gallagher_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Gallagher</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="huohuo wind">
+            <button class="char-card" type="button" data-char="huohuo" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">HU<img class="char-icon" src="images/characters/starrail/huohuo.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/6/68/Character_Huohuo_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Huohuo_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Huohuo</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="lingsha fire">
+            <button class="char-card" type="button" data-char="lingsha" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LI<img class="char-icon" src="images/characters/starrail/lingsha.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/a/ab/Character_Lingsha_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Lingsha_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Lingsha</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="luocha imaginary">
+            <button class="char-card" type="button" data-char="luocha" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LU<img class="char-icon" src="images/characters/starrail/luocha.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/2/20/Character_Luocha_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Luocha_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Luocha</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="lynx quantum">
+            <button class="char-card" type="button" data-char="lynx" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LY<img class="char-icon" src="images/characters/starrail/lynx.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/6/6c/Character_Lynx_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Lynx_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Lynx</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="natasha physical">
+            <button class="char-card" type="button" data-char="natasha" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">NA<img class="char-icon" src="images/characters/starrail/natasha.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/6/61/Character_Natasha_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Natasha_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Natasha</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group path-remembrance" id="roster-remembrance" aria-labelledby="roster-remembrance-title">
+        <h3 class="roster-heading" id="roster-remembrance-title">
+          <span class="roster-name"><span class="sym" data-sym="remembrance"><img class="sym-img" src="images/icons/small/remembrance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-remembrance"/></svg></span>The Remembrance</span>
+          <span class="roster-count">7</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="aglaea lightning">
+            <button class="char-card" type="button" data-char="aglaea" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AG<img class="char-icon" src="images/characters/starrail/aglaea.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/f/f8/Character_Aglaea_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Aglaea_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Aglaea</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="castorice quantum">
+            <button class="char-card" type="button" data-char="castorice" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CA<img class="char-icon" src="images/characters/starrail/castorice.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/d/da/Character_Castorice_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Castorice_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Castorice</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="cyrene ice">
+            <button class="char-card" type="button" data-char="cyrene" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CY<img class="char-icon" src="images/characters/starrail/cyrene.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/9/99/Character_Cyrene_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Cyrene_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Cyrene</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="evernight ice">
+            <button class="char-card" type="button" data-char="evernight" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">EV<img class="char-icon" src="images/characters/starrail/evernight.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/b/b7/Character_Evernight_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Evernight_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Evernight</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="hyacine wind">
+            <button class="char-card" type="button" data-char="hyacine" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">HY<img class="char-icon" src="images/characters/starrail/hyacine.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/c/c0/Character_Hyacine_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Hyacine_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Hyacine</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="robin • summeretto wind">
+            <button class="char-card" type="button" data-char="robin-summeretto" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">RS<img class="char-icon" src="images/characters/starrail/robin-summeretto.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/1/18/Character_Robin_%E2%80%A2_Summeretto_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Robin_%E2%80%A2_Summeretto_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Robin • Summeretto</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-wind"><span class="sym" data-sym="wind"><img class="sym-img" src="images/icons/small/wind.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg></span>Wind</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="trailblazer (remembrance) ice">
+            <button class="char-card" type="button" data-char="trailblazer-remembrance" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TR<img class="char-icon" src="images/characters/starrail/trailblazer-remembrance.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/4/43/Character_Trailblazer_(Remembrance)_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Trailblazer_(Remembrance)_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Trailblazer (Remembrance)</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group path-elation" id="roster-elation" aria-labelledby="roster-elation-title">
+        <h3 class="roster-heading" id="roster-elation-title">
+          <span class="roster-name"><span class="sym" data-sym="elation"><img class="sym-img" src="images/icons/small/elation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-elation"/></svg></span>The Elation</span>
+          <span class="roster-count">8</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="aventurine • waveflair quantum">
+            <button class="char-card" type="button" data-char="aventurine-waveflair" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AW<img class="char-icon" src="images/characters/starrail/aventurine-waveflair.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/f/fc/Character_Aventurine_%E2%80%A2_Waveflair_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Aventurine_%E2%80%A2_Waveflair_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Aventurine • Waveflair</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="evanescia physical">
+            <button class="char-card" type="button" data-char="evanescia" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">EV<img class="char-icon" src="images/characters/starrail/evanescia.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/c/c3/Character_Evanescia_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Evanescia_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Evanescia</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="aha quantum">
+            <button class="char-card" type="button" data-char="aha" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AH<img class="char-icon" src="images/characters/starrail/aha.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/5/56/Character_Aha_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Aha_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Aha</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-quantum"><span class="sym" data-sym="quantum"><img class="sym-img" src="images/icons/small/quantum.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-quantum"/></svg></span>Quantum</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="pearl ice">
+            <button class="char-card" type="button" data-char="pearl" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">PE<img class="char-icon" src="images/characters/starrail/pearl.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/3/3e/Character_Pearl_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Pearl_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Pearl</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-ice"><span class="sym" data-sym="ice"><img class="sym-img" src="images/icons/small/ice.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ice"/></svg></span>Ice</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="silver wolf lv.999 imaginary">
+            <button class="char-card" type="button" data-char="silver-wolf-lv-999" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SW<img class="char-icon" src="images/characters/starrail/silver-wolf-lv-999.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/9/9c/Character_Silver_Wolf_Lv.999_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Silver_Wolf_Lv.999_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Silver Wolf Lv.999</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-imaginary"><span class="sym" data-sym="imaginary"><img class="sym-img" src="images/icons/small/imaginary.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-imaginary"/></svg></span>Imaginary</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="sparxie fire">
+            <button class="char-card" type="button" data-char="sparxie" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SP<img class="char-icon" src="images/characters/starrail/sparxie.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/4/46/Character_Sparxie_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Sparxie_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Sparxie</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-fire"><span class="sym" data-sym="fire"><img class="sym-img" src="images/icons/small/fire.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-fire"/></svg></span>Fire</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="trailblazer (elation) lightning">
+            <button class="char-card" type="button" data-char="trailblazer-elation" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TE<img class="char-icon" src="images/characters/starrail/trailblazer-elation.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/7/76/Character_Trailblazer_(Elation)_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Trailblazer_(Elation)_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Trailblazer (Elation)</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-lightning"><span class="sym" data-sym="lightning"><img class="sym-img" src="images/icons/small/lightning.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lightning"/></svg></span>Lightning</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="yao guang physical">
+            <button class="char-card" type="button" data-char="yao-guang" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">YG<img class="char-icon" src="images/characters/starrail/yao-guang.png" data-fallback="https://static.wikia.nocookie.net/houkai-star-rail/images/1/1e/Character_Yao_Guang_Icon.png/revision/latest/scale-to-width-down/256 https://honkai-star-rail.fandom.com/wiki/Special:FilePath/Character_Yao_Guang_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Yao Guang</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type type-physical"><span class="sym" data-sym="physical"><img class="sym-img" src="images/icons/small/physical.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-physical"/></svg></span>Physical</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- PATH / ELEMENT DOSSIER POP-UP (filled in by profiles.js) -->
+  <dialog class="dossier" id="dossier" aria-labelledby="dossier-title">
+    <div class="dossier-box">
+      <button class="dossier-close" type="button" data-close aria-label="Close dossier">&times;</button>
+      <div class="dossier-head">
+        <span class="dossier-sigil sym" id="dossier-sigil"><img class="sym-img" src="" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href=""/></svg></span>
+        <div>
+          <p class="dossier-tag" id="dossier-tag"></p>
+          <h2 class="dossier-title" id="dossier-title"></h2>
+        </div>
+      </div>
+      <p class="dossier-motto" id="dossier-motto"></p>
+      <div class="dossier-figures">
+        <div>
+          <h3 id="dossier-f1-label"></h3>
+          <p class="figure-name" id="dossier-f1-name"></p>
+          <p class="figure-role" id="dossier-f1-role"></p>
+        </div>
+        <div>
+          <h3 id="dossier-notable-label"></h3>
+          <ul class="notable-list" id="dossier-notable"></ul>
+        </div>
+      </div>
+      <h3 class="dossier-heading">Tactical &amp; Philosophical Doctrine</h3>
+      <p class="dossier-body" id="dossier-body"></p>
+      <div class="dossier-footer">
+        <button class="btn-tactical btn-small" type="button" data-close>Close Dossier</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- CHARACTER PROFILE POP-UP (filled in by profiles.js) -->
+  <dialog class="char-profile" id="char-profile" aria-labelledby="cp-name">
+    <div class="cp-box">
+      <button class="dossier-close" type="button" data-close aria-label="Close profile">&times;</button>
+      <div class="cp-portrait">
+        <img id="cp-img" src="" alt="" referrerpolicy="no-referrer">
+        <span class="cp-mono" id="cp-mono" aria-hidden="true"></span>
+        <span class="cp-portrait-sigil sym" id="cp-sigil-big"><img class="sym-img" src="" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href=""/></svg></span>
+      </div>
+      <div class="cp-text">
+        <p class="dossier-tag cp-tag"><span class="sym" id="cp-sigil"><img class="sym-img" src="" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href=""/></svg></span><span id="cp-tag"></span></p>
+        <h2 class="dossier-title" id="cp-name"></h2>
+        <p class="cp-rarity" id="cp-rarity"></p>
+        <ul class="cp-traits" id="cp-traits" aria-label="Personality traits"></ul>
+        <dl class="cp-facts">
+          <dt>Affiliation</dt>
+          <dd id="cp-aff"></dd>
+          <dt>Combat Type</dt>
+          <dd id="cp-type"></dd>
+        </dl>
+        <h3 class="dossier-heading">Personality</h3>
+        <p class="dossier-body" id="cp-pers"></p>
+        <h3 class="dossier-heading">Lore</h3>
+        <p class="dossier-body" id="cp-lore"></p>
+        <div class="cp-match">
+          <h3 class="dossier-heading">Personality Match</h3>
+          <p id="cp-match"></p>
+        </div>
+        <div class="dossier-footer">
+          <button class="btn-tactical btn-small" type="button" data-close>Back to Roster</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>
+    <nav aria-label="Footer navigation">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="starrail.html">Star Rail</a></li>
+        <li><a href="genshin.html">Genshin</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="archetypes.html">Archetypes</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="team.html">Team Builder</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="feedback.html">Terminal Log</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 HoyoMatch &bull; Neural Calibration Project &bull; Fan-made, not affiliated with HoYoverse &bull; Game art &copy; HoYoverse</p>
+  </footer>
+
+  <script type="application/json" id="dossier-data">
+{
+  "destruction": {
+    "accent": "path-destruction",
+    "icon": "destruction",
+    "tag": "HSR Astral Path // All-Rounder",
+    "title": "The Destruction",
+    "motto": "\"Born from conflict, tempered in survival.\"",
+    "f1Label": "Governing Aeon",
+    "f1Name": "Nanook",
+    "f1Role": "Aeon of Destruction",
+    "notableLabel": "Notable Pathstriders",
+    "notable": [
+      "Blade",
+      "Firefly",
+      "Phainon"
+    ],
+    "body": "Nanook judged the cosmos a failed experiment, and the Path of Destruction carries that fierce verdict. Its walkers are durable all-rounders who trade HP for power, thrive at low health and turn every hit they take into a stronger counterattack."
+  },
+  "hunt": {
+    "accent": "path-hunt",
+    "icon": "hunt",
+    "tag": "HSR Astral Path // Single Target",
+    "title": "The Hunt",
+    "motto": "\"Decisive strike, uncompromising precision.\"",
+    "f1Label": "Governing Aeon",
+    "f1Name": "Lan",
+    "f1Role": "Aeon of Hunt",
+    "notableLabel": "Notable Pathstriders",
+    "notable": [
+      "Seele",
+      "Feixiao",
+      "Dr. Ratio"
+    ],
+    "body": "Lan's arrow never looks back. Hunt pathstriders commit to a single target with total focus, using speed, critical hits and turn control to eliminate the biggest threat on the field before it can act."
+  },
+  "erudition": {
+    "accent": "path-erudition",
+    "icon": "erudition",
+    "tag": "HSR Astral Path // Multi-Target",
+    "title": "The Erudition",
+    "motto": "\"Answers exist for those who calculate.\"",
+    "f1Label": "Governing Aeon",
+    "f1Name": "Nous",
+    "f1Role": "Aeon of Erudition",
+    "notableLabel": "Notable Pathstriders",
+    "notable": [
+      "Jing Yuan",
+      "The Herta",
+      "Anaxa"
+    ],
+    "body": "Nous seeks to calculate the answer to every question in the universe. Erudition pathstriders treat battle as an equation, sweeping entire enemy waves with area-of-effect damage instead of chasing one target at a time."
+  },
+  "harmony": {
+    "accent": "path-harmony",
+    "icon": "harmony",
+    "tag": "HSR Astral Path // Support / Buffs",
+    "title": "The Harmony",
+    "motto": "\"Unity amplifies every individual voice.\"",
+    "f1Label": "Governing Aeon",
+    "f1Name": "Xipe",
+    "f1Role": "Aeon of Harmony",
+    "notableLabel": "Notable Pathstriders",
+    "notable": [
+      "Robin",
+      "Ruan Mei",
+      "Sunday"
+    ],
+    "body": "Xipe teaches that true strength appears only when separate wills move as one. Harmony pathstriders rarely seek the spotlight: they conduct the battle, boosting attack, granting energy and pushing allies forward in the turn order."
+  },
+  "nihility": {
+    "accent": "path-nihility",
+    "icon": "nihility",
+    "tag": "HSR Astral Path // Debuff / DoT",
+    "title": "The Nihility",
+    "motto": "\"All things erode under patient observation.\"",
+    "f1Label": "Governing Aeon",
+    "f1Name": "IX",
+    "f1Role": "Aeon of Nihility",
+    "notableLabel": "Notable Pathstriders",
+    "notable": [
+      "Acheron",
+      "Kafka",
+      "Silver Wolf"
+    ],
+    "body": "IX is the silent void at the end of all meaning. Nihility pathstriders win through attrition: they shred defenses, sap enemy strength and stack damage over time until resistance simply wears away."
+  },
+  "preservation": {
+    "accent": "path-preservation",
+    "icon": "preservation",
+    "tag": "HSR Astral Path // Shields / Defense",
+    "title": "The Preservation",
+    "motto": "\"The bulwark stands when all else falls.\"",
+    "f1Label": "Governing Aeon",
+    "f1Name": "Qlipoth",
+    "f1Role": "Aeon of Preservation",
+    "notableLabel": "Notable Pathstriders",
+    "notable": [
+      "Aventurine",
+      "Fu Xuan",
+      "Gepard"
+    ],
+    "body": "Qlipoth spends eons building walls against the end of worlds. Preservation pathstriders are the team's shield: they absorb lethal bursts, raise barriers over their allies and keep everyone standing long enough to win."
+  },
+  "abundance": {
+    "accent": "path-abundance",
+    "icon": "abundance",
+    "tag": "HSR Astral Path // Healing / Sustain",
+    "title": "The Abundance",
+    "motto": "\"Life persists, restorative and unbroken.\"",
+    "f1Label": "Governing Aeon",
+    "f1Name": "Yaoshi",
+    "f1Role": "Aeon of Abundance",
+    "notableLabel": "Notable Pathstriders",
+    "notable": [
+      "Huohuo",
+      "Luocha",
+      "Lingsha"
+    ],
+    "body": "Yaoshi grants endless renewal to every living thing. Abundance pathstriders are the healers of the cosmos, restoring HP, cleansing debuffs and making sure exhaustion never decides a fight."
+  },
+  "remembrance": {
+    "accent": "path-remembrance",
+    "icon": "remembrance",
+    "tag": "HSR Astral Path // Memosprite Summons",
+    "title": "The Remembrance",
+    "motto": "\"Nothing truly ends while it is remembered.\"",
+    "f1Label": "Governing Aeon",
+    "f1Name": "Fuli",
+    "f1Role": "Aeon of Remembrance",
+    "notableLabel": "Notable Pathstriders",
+    "notable": [
+      "Aglaea",
+      "Castorice",
+      "Hyacine"
+    ],
+    "body": "Fuli records every moment of the cosmos so that nothing is lost. Remembrance pathstriders call on memosprites, companions shaped from memory, that fight beside them and give the team extra actions and support."
+  },
+  "elation": {
+    "accent": "path-elation",
+    "icon": "elation",
+    "tag": "HSR Astral Path // Elation Skills",
+    "title": "The Elation",
+    "motto": "\"If the universe is a joke, make it a good one.\"",
+    "f1Label": "Governing Aeon",
+    "f1Name": "Aha",
+    "f1Role": "Aeon of Elation",
+    "notableLabel": "Notable Pathstriders",
+    "notable": [
+      "Sparxie",
+      "Yao Guang",
+      "Silver Wolf Lv.999"
+    ],
+    "body": "Aha delights in chaos, spectacle and the punchline nobody saw coming. Elation pathstriders build up momentum as the whole team acts, then cash it in for bonus Elation Skills that turn teamwork into extra, show-stopping hits."
+  }
+}
+  </script>
+  <script src="characters-starrail.js"></script>
+  <script src="profiles.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

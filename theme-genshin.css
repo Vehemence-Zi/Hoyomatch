@@ -1,0 +1,274 @@
+/* =========================================
+   GENSHIN IMPACT THEME — Teyvat fantasy
+   Used by genshin.html (and the Genshin parts of the quiz later)
+   ========================================= */
+
+/* Background art: fixed behind the page, bright at the top and
+   fading into the dark gold theme further down */
+body.theme-genshin {
+  background-color: #0C0E14;
+}
+
+body.theme-genshin::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(12, 14, 20, 0.2) 0%, rgba(12, 14, 20, 0.55) 35%, rgba(12, 14, 20, 0.88) 70%, rgba(12, 14, 20, 0.96) 100%),
+    linear-gradient(0deg, rgba(232, 194, 82, 0.08), rgba(232, 194, 82, 0.08)),
+    url("images/bg-genshin.jpg") center top / cover no-repeat;
+}
+
+/* Serif fantasy headings */
+.theme-genshin h1,
+.theme-genshin h2,
+.theme-genshin h3,
+.theme-genshin .page-tagline,
+.theme-genshin .btn-dossier,
+.theme-genshin .link-roster,
+.theme-genshin .char-mono,
+.theme-genshin .btn-tactical {
+  font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+}
+
+.theme-genshin .brand-badge {
+  background: var(--genshin-gold);
+  color: #000000;
+}
+
+.theme-genshin .brand-title span {
+  color: var(--genshin-gold);
+}
+
+/* Rounded gold-trimmed nav instead of angled HUD tiles */
+.theme-genshin .nav-item a {
+  clip-path: none;
+  border-radius: 6px;
+}
+
+.theme-genshin .nav-item a:hover,
+.theme-genshin .nav-item a.active {
+  background: rgba(232, 194, 82, 0.12);
+  border-color: var(--genshin-gold);
+}
+
+/* Element accent colors */
+.elem-pyro    { --accent: #FF6A45; --accent-soft: rgba(255, 106, 69, 0.15); }
+.elem-hydro   { --accent: #29C6FF; --accent-soft: rgba(41, 198, 255, 0.15); }
+.elem-anemo   { --accent: #5CE8B5; --accent-soft: rgba(92, 232, 181, 0.14); }
+.elem-electro { --accent: #CE7BFF; --accent-soft: rgba(206, 123, 255, 0.15); }
+.elem-dendro  { --accent: #A8DB32; --accent-soft: rgba(168, 219, 50, 0.14); }
+.elem-cryo    { --accent: #A2EEFF; --accent-soft: rgba(162, 238, 255, 0.14); }
+.elem-geo     { --accent: #F0B33A; --accent-soft: rgba(240, 179, 58, 0.15); }
+.elem-multi   { --accent: #E8C252; --accent-soft: rgba(232, 194, 82, 0.15); }
+
+/* Hero: framed parchment-style panel with corner stars */
+.theme-genshin .page-hero {
+  text-align: center;
+  background: linear-gradient(160deg, rgba(30, 30, 40, 0.72), rgba(14, 16, 22, 0.82));
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 194, 82, 0.5);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 6px rgba(16, 18, 26, 0.6),
+    inset 0 0 0 7px rgba(232, 194, 82, 0.28),
+    0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.theme-genshin .page-hero::before,
+.theme-genshin .page-hero::after {
+  content: "✦";
+  position: absolute;
+  font-size: 1.3rem;
+  color: var(--genshin-gold);
+  pointer-events: none;
+}
+
+.theme-genshin .page-hero::before {
+  top: 14px;
+  left: 18px;
+}
+
+.theme-genshin .page-hero::after {
+  right: 18px;
+  bottom: 14px;
+}
+
+.theme-genshin .page-tagline {
+  color: var(--genshin-gold);
+  letter-spacing: 4px;
+}
+
+.theme-genshin .page-title {
+  text-transform: none;
+  color: #F3E3B5;
+  text-shadow: 0 0 30px rgba(232, 194, 82, 0.3);
+}
+
+.theme-genshin .page-desc {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.theme-genshin .hero-stats {
+  justify-content: center;
+}
+
+.theme-genshin .hero-stats li {
+  border-color: rgba(232, 194, 82, 0.3);
+  border-radius: 6px;
+  background: rgba(232, 194, 82, 0.05);
+}
+
+.theme-genshin .section-headline {
+  color: #F3E3B5;
+  text-transform: none;
+}
+
+.theme-genshin .section-headline::after {
+  background: linear-gradient(90deg, rgba(232, 194, 82, 0.5), transparent);
+}
+
+/* Ornate rounded cards with an element sigil */
+.theme-genshin .overview-card {
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(145deg, rgba(24, 26, 36, 0.85), rgba(12, 14, 20, 0.92));
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 194, 82, 0.25);
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Round medallion frames for element symbols */
+.theme-genshin .overview-sigil,
+.theme-genshin .dossier-sigil {
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+  box-shadow: 0 0 0 4px #12141C, 0 0 0 5px rgba(232, 194, 82, 0.3);
+}
+
+.theme-genshin .cp-traits li {
+  border-radius: 999px;
+}
+
+.theme-genshin .cp-match {
+  border-radius: 8px;
+}
+
+.theme-genshin .overview-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 24px var(--accent-soft);
+}
+
+.theme-genshin .overview-badge {
+  align-self: center;
+  border-radius: 999px;
+}
+
+.theme-genshin .overview-actions {
+  justify-content: center;
+}
+
+.theme-genshin .btn-dossier,
+.theme-genshin .link-roster {
+  border-radius: 999px;
+  text-transform: none;
+  letter-spacing: 0.5px;
+  font-size: 0.8rem;
+}
+
+/* Roster headings: centered with ornaments */
+.theme-genshin .roster-heading {
+  justify-content: center;
+  align-items: center;
+  text-transform: none;
+  letter-spacing: 1px;
+  font-size: 1.35rem;
+  background: none;
+  border-left: none;
+  border-bottom: 1px solid rgba(232, 194, 82, 0.3);
+}
+
+.theme-genshin .roster-heading::before,
+.theme-genshin .roster-heading::after {
+  content: "❖";
+  font-size: 0.8rem;
+  color: var(--genshin-gold);
+}
+
+.theme-genshin .roster-search input {
+  border-radius: 6px;
+  border-color: rgba(232, 194, 82, 0.3);
+}
+
+.theme-genshin .char-card {
+  border-radius: 8px;
+  background: rgba(20, 22, 30, 0.88);
+  border-color: rgba(232, 194, 82, 0.15);
+}
+
+/* Round medallion monogram */
+.theme-genshin .char-mono {
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 0 3px #14161E, 0 0 0 4px rgba(232, 194, 82, 0.25);
+}
+
+.theme-genshin .dossier-box {
+  background: linear-gradient(145deg, #171A26, #0D1018);
+  border: 1px solid rgba(232, 194, 82, 0.4);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: inset 0 0 30px rgba(232, 194, 82, 0.05);
+}
+
+.theme-genshin .dossier-title {
+  text-transform: none;
+}
+
+.theme-genshin .notable-list li {
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.theme-genshin .btn-tactical {
+  background: var(--genshin-gold);
+  clip-path: none;
+  border-radius: 999px;
+  text-transform: none;
+}
+
+.theme-genshin .btn-tactical:hover {
+  box-shadow: 0 0 25px rgba(232, 194, 82, 0.4);
+}
+
+.theme-genshin footer {
+  border-top-color: rgba(232, 194, 82, 0.25);
+}
+
+.theme-genshin .cp-box {
+  background: linear-gradient(145deg, #171A26, #0D1018);
+  border: 1px solid rgba(232, 194, 82, 0.4);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.theme-genshin .cp-mono {
+  border-radius: 50%;
+  font-family: 'Cinzel', Georgia, serif;
+  box-shadow: 0 0 0 6px #14161E, 0 0 0 7px rgba(232, 194, 82, 0.35);
+}
+
+.theme-genshin .cp-facts {
+  border-radius: 8px;
+  border-color: rgba(232, 194, 82, 0.2);
+}
+
+.theme-genshin .char-profile .dossier-title {
+  text-transform: none;
+}

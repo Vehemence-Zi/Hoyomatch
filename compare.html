@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How the Honkai: Star Rail Paths compare to the Genshin Impact elements.">
+  <title>HoyoMatch | Paths & Elements Compared</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-starrail.css">
+  <link rel="stylesheet" href="theme-genshin.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="page-compare">
+
+  <!-- Original Path / Element symbols, reused with <use href="#i-name"> -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-destruction" viewBox="0 0 24 24"><path d="M12 2v13"/><path d="M8.5 6h7"/><path d="M12 15l-2 3h4z"/><path d="M4 21l3.5-3.5M20 21l-3.5-3.5M2.5 13.5h3.5M21.5 13.5H18"/></symbol>
+    <symbol id="i-hunt" viewBox="0 0 24 24"><circle cx="13" cy="11" r="7.5"/><circle cx="13" cy="11" r="3"/><path d="M2.5 21.5L13 11"/><path d="M2.5 21.5h4.5M2.5 21.5V17"/></symbol>
+    <symbol id="i-erudition" viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1 9 1v13c-3-2-6-2.2-9-1z"/><path d="M21 5.5c-3-1.2-6-1-9 1v13c3-2 6-2.2 9-1z"/><path d="M12 2.5v1.5"/></symbol>
+    <symbol id="i-harmony" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><circle cx="8" cy="15" r="4.5"/><circle cx="16" cy="15" r="4.5"/></symbol>
+    <symbol id="i-nihility" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="14.5" cy="9.5" r="5.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-preservation" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9-8 11c-4.6-2-8-6-8-11V5z"/><path d="M12 7v9M8 11h8"/></symbol>
+    <symbol id="i-abundance" viewBox="0 0 24 24"><path d="M12 11c-2.5-2.5-2.5-6 0-8.5c2.5 2.5 2.5 6 0 8.5z"/><path d="M12 13c2.5 2.5 2.5 6 0 8.5c-2.5-2.5-2.5-6 0-8.5z"/><path d="M11 12c-2.5 2.5-6 2.5-8.5 0c2.5-2.5 6-2.5 8.5 0z"/><path d="M13 12c2.5-2.5 6-2.5 8.5 0c-2.5 2.5-6 2.5-8.5 0z"/></symbol>
+    <symbol id="i-remembrance" viewBox="0 0 24 24"><path d="M20.5 3.5C12 4 6 10 5 19.5"/><path d="M20.5 3.5c0 6.5-5 11.5-11.5 12.5"/><path d="M12.5 9.5l-3 1M15 7.5l-2 .5"/><path d="M5 19.5l-2 2"/></symbol>
+    <symbol id="i-elation" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 10q1.5-2 3 0M13.5 10q1.5-2 3 0"/><path d="M7 14q5 5.5 10 0z"/></symbol>
+    <symbol id="i-pyro" viewBox="0 0 24 24"><path d="M12 2c1.2 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.8-5 3-6c0 2 1 3.2 2.2 3.2C11 7.5 10 5 12 2z"/></symbol>
+    <symbol id="i-hydro" viewBox="0 0 24 24"><path d="M12 2.5c4 5 7 8.8 7 12.5a7 7 0 0 1-14 0c0-3.7 3-7.5 7-12.5z"/><path d="M8.5 15a3.5 3.5 0 0 0 3.5 3.5"/></symbol>
+    <symbol id="i-anemo" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></symbol>
+    <symbol id="i-electro" viewBox="0 0 24 24"><path d="M13.5 2L5 13.5h6.5L10 22l9-11.5h-6.5z"/></symbol>
+    <symbol id="i-dendro" viewBox="0 0 24 24"><path d="M5 19C5 9.5 11 4 20 4c0 9-5.5 15-15 15z"/><path d="M5 19l9.5-9.5"/></symbol>
+    <symbol id="i-cryo" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 3.8l3 2l3-2M9 20.2l3-2l3 2"/></symbol>
+    <symbol id="i-geo" viewBox="0 0 24 24"><path d="M12 2l7 6.5L12 22L5 8.5z"/><path d="M5 8.5h14M9 8.5l3 13.5l3-13.5"/></symbol>
+    <symbol id="i-multi" viewBox="0 0 24 24"><path d="M12 2l2 7l7-2l-5 5l5 5l-7-2l-2 7l-2-7l-7 2l5-5l-5-5l7 2z"/></symbol>
+  </svg>
+
+  <header>
+    <div class="brand-wrapper">
+      <div class="brand-badge">HUD v1.0</div>
+      <div class="brand-title">Hoyo<span>Match</span></div>
+    </div>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="index.html">
+            <img class="nav-thumb" src="images/nav-home.png" alt="Home icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 01</span>
+              <span class="nav-name">Command</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="starrail.html">
+            <img class="nav-thumb" src="images/nav-starrail.png" alt="Honkai: Star Rail icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 02</span>
+              <span class="nav-name">Astral Paths</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="genshin.html">
+            <img class="nav-thumb" src="images/nav-genshin.png" alt="Genshin Impact icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 03</span>
+              <span class="nav-name">Teyvat Codex</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="quiz.html">
+            <img class="nav-thumb" src="images/nav-quiz.png" alt="Quiz icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 04</span>
+              <span class="nav-name">Assessment</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item nav-more">
+          <details>
+            <summary class="active">
+              <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="nav-label">
+                <span class="nav-tag">Nav 05</span>
+                <span class="nav-name">More</span>
+              </span>
+            </summary>
+            <ul class="nav-dropdown">
+            <li><a href="archetypes.html">Archetypes</a></li>
+            <li><a href="compare.html" class="active" aria-current="page">Compare</a></li>
+            <li><a href="team.html">Team Builder</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="feedback.html">Terminal Log (Comments)</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-viewport">
+
+    <section class="page-hero" aria-labelledby="page-title">
+      <span class="page-tagline">Cross-World Index</span>
+      <h1 class="page-title" id="page-title">Paths &amp; Elements Compared</h1>
+      <p class="page-desc">Star Rail's Paths and Genshin's Elements describe the same kinds of people in different worlds. Here's how they line up, and the pairings the "Both Worlds" quiz uses.</p>
+    </section>
+
+    <section aria-labelledby="t1">
+      <h2 class="section-headline" id="t1">Paths and Their Closest Elements</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Each of the nine Paths matched to the Genshin element with the most similar values.</caption>
+          <thead>
+            <tr><th scope="col">Path</th><th scope="col">Aeon</th><th scope="col">Battle Role</th><th scope="col">Closest Element</th><th scope="col">Shared Values</th><th scope="col">Example Pair</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row" class="path-destruction"><span class="cell-sym"><span class="sym" data-sym="destruction"><img class="sym-img" src="images/icons/small/destruction.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-destruction"/></svg></span>The Destruction</span></th>
+            <td>Nanook</td>
+            <td>All-Rounder</td>
+            <td class="elem-pyro"><span class="cell-sym"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></td>
+            <td>Passion, resilience and charging into the fight</td>
+            <td><a href="starrail.html#char=firefly">Firefly</a> &amp; <a href="genshin.html#char=mavuika">Mavuika</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="path-hunt"><span class="cell-sym"><span class="sym" data-sym="hunt"><img class="sym-img" src="images/icons/small/hunt.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hunt"/></svg></span>The Hunt</span></th>
+            <td>Lan</td>
+            <td>Single Target</td>
+            <td class="elem-electro"><span class="cell-sym"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></td>
+            <td>Speed, focus and chasing one goal to the end</td>
+            <td><a href="starrail.html#char=feixiao">Feixiao</a> &amp; <a href="genshin.html#char=raiden-shogun">Raiden Shogun</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="path-erudition"><span class="cell-sym"><span class="sym" data-sym="erudition"><img class="sym-img" src="images/icons/small/erudition.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-erudition"/></svg></span>The Erudition</span></th>
+            <td>Nous</td>
+            <td>Multi-Target</td>
+            <td class="elem-dendro"><span class="cell-sym"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></td>
+            <td>Knowledge, curiosity and solving the big puzzle</td>
+            <td><a href="starrail.html#char=the-herta">The Herta</a> &amp; <a href="genshin.html#char=nahida">Nahida</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="path-harmony"><span class="cell-sym"><span class="sym" data-sym="harmony"><img class="sym-img" src="images/icons/small/harmony.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-harmony"/></svg></span>The Harmony</span></th>
+            <td>Xipe</td>
+            <td>Support / Buffs</td>
+            <td class="elem-hydro"><span class="cell-sym"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></td>
+            <td>Empathy, teamwork and bringing people together</td>
+            <td><a href="starrail.html#char=robin">Robin</a> &amp; <a href="genshin.html#char=furina">Furina</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="path-nihility"><span class="cell-sym"><span class="sym" data-sym="nihility"><img class="sym-img" src="images/icons/small/nihility.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-nihility"/></svg></span>The Nihility</span></th>
+            <td>IX</td>
+            <td>Debuff / DoT</td>
+            <td class="elem-cryo"><span class="cell-sym"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></td>
+            <td>Cool distance, patience and hidden depths</td>
+            <td><a href="starrail.html#char=acheron">Acheron</a> &amp; <a href="genshin.html#char=shenhe">Shenhe</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="path-preservation"><span class="cell-sym"><span class="sym" data-sym="preservation"><img class="sym-img" src="images/icons/small/preservation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-preservation"/></svg></span>The Preservation</span></th>
+            <td>Qlipoth</td>
+            <td>Shields / Defense</td>
+            <td class="elem-geo"><span class="cell-sym"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></td>
+            <td>Protection, promises and standing firm</td>
+            <td><a href="starrail.html#char=gepard">Gepard</a> &amp; <a href="genshin.html#char=zhongli">Zhongli</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="path-abundance"><span class="cell-sym"><span class="sym" data-sym="abundance"><img class="sym-img" src="images/icons/small/abundance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-abundance"/></svg></span>The Abundance</span></th>
+            <td>Yaoshi</td>
+            <td>Healing / Sustain</td>
+            <td class="elem-hydro"><span class="cell-sym"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></td>
+            <td>Healing, comfort and caring for others</td>
+            <td><a href="starrail.html#char=bailu">Bailu</a> &amp; <a href="genshin.html#char=sangonomiya-kokomi">Sangonomiya Kokomi</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="path-remembrance"><span class="cell-sym"><span class="sym" data-sym="remembrance"><img class="sym-img" src="images/icons/small/remembrance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-remembrance"/></svg></span>The Remembrance</span></th>
+            <td>Fuli</td>
+            <td>Memosprite Summons</td>
+            <td class="elem-cryo"><span class="cell-sym"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></td>
+            <td>Memory, love and holding on to what matters</td>
+            <td><a href="starrail.html#char=castorice">Castorice</a> &amp; <a href="genshin.html#char=kamisato-ayaka">Kamisato Ayaka</a></td>
+          </tr>
+          <tr>
+            <th scope="row" class="path-elation"><span class="cell-sym"><span class="sym" data-sym="elation"><img class="sym-img" src="images/icons/small/elation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-elation"/></svg></span>The Elation</span></th>
+            <td>Aha</td>
+            <td>Elation Skills</td>
+            <td class="elem-anemo"><span class="cell-sym"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></td>
+            <td>Freedom, play and turning life into a show</td>
+            <td><a href="starrail.html#char=sparkle">Sparkle</a> &amp; <a href="genshin.html#char=venti">Venti</a></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="t2">
+      <h2 class="section-headline" id="t2">Elements and Their Matching Paths</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>The same pairings, read from the Genshin side.</caption>
+          <thead>
+            <tr><th scope="col">Element</th><th scope="col">Archon</th><th scope="col">Ideal</th><th scope="col">Matching Path(s)</th><th scope="col">Characters</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <th scope="row" class="elem-pyro"><span class="cell-sym"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></th>
+            <td>Mavuika</td>
+            <td>War</td>
+            <td><span class="cell-sym path-destruction"><span class="sym" data-sym="destruction"><img class="sym-img" src="images/icons/small/destruction.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-destruction"/></svg></span>The Destruction</span></td>
+            <td>18</td>
+          </tr>
+          <tr>
+            <th scope="row" class="elem-hydro"><span class="cell-sym"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></th>
+            <td>Furina (Focalors)</td>
+            <td>Justice</td>
+            <td><span class="cell-sym path-harmony"><span class="sym" data-sym="harmony"><img class="sym-img" src="images/icons/small/harmony.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-harmony"/></svg></span>The Harmony</span>, <span class="cell-sym path-abundance"><span class="sym" data-sym="abundance"><img class="sym-img" src="images/icons/small/abundance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-abundance"/></svg></span>The Abundance</span></td>
+            <td>17</td>
+          </tr>
+          <tr>
+            <th scope="row" class="elem-anemo"><span class="cell-sym"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></th>
+            <td>Venti (Barbatos)</td>
+            <td>Freedom</td>
+            <td><span class="cell-sym path-elation"><span class="sym" data-sym="elation"><img class="sym-img" src="images/icons/small/elation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-elation"/></svg></span>The Elation</span></td>
+            <td>19</td>
+          </tr>
+          <tr>
+            <th scope="row" class="elem-electro"><span class="cell-sym"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></th>
+            <td>Raiden Shogun (Ei)</td>
+            <td>Eternity</td>
+            <td><span class="cell-sym path-hunt"><span class="sym" data-sym="hunt"><img class="sym-img" src="images/icons/small/hunt.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hunt"/></svg></span>The Hunt</span></td>
+            <td>21</td>
+          </tr>
+          <tr>
+            <th scope="row" class="elem-dendro"><span class="cell-sym"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></th>
+            <td>Nahida (Lesser Lord Kusanali)</td>
+            <td>Wisdom</td>
+            <td><span class="cell-sym path-erudition"><span class="sym" data-sym="erudition"><img class="sym-img" src="images/icons/small/erudition.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-erudition"/></svg></span>The Erudition</span></td>
+            <td>12</td>
+          </tr>
+          <tr>
+            <th scope="row" class="elem-cryo"><span class="cell-sym"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></th>
+            <td>The Tsaritsa</td>
+            <td>Love</td>
+            <td><span class="cell-sym path-nihility"><span class="sym" data-sym="nihility"><img class="sym-img" src="images/icons/small/nihility.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-nihility"/></svg></span>The Nihility</span>, <span class="cell-sym path-remembrance"><span class="sym" data-sym="remembrance"><img class="sym-img" src="images/icons/small/remembrance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-remembrance"/></svg></span>The Remembrance</span></td>
+            <td>21</td>
+          </tr>
+          <tr>
+            <th scope="row" class="elem-geo"><span class="cell-sym"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></th>
+            <td>Zhongli (Morax)</td>
+            <td>Contracts</td>
+            <td><span class="cell-sym path-preservation"><span class="sym" data-sym="preservation"><img class="sym-img" src="images/icons/small/preservation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-preservation"/></svg></span>The Preservation</span></td>
+            <td>14</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="t3">
+      <h2 class="section-headline" id="t3">Average Personality of Each Group</h2>
+      <p class="muted">Calculated from every character's personality traits on the six quiz axes. Positive numbers lean toward the second word (for example, Energy above zero means Bold, below zero means Calm).</p>
+      <div class="table-wrap">
+        <table class="data-table data-table-compact">
+          <caption>Average axis scores per Path and Element.</caption>
+          <thead>
+            <tr><th scope="col">Group</th><th scope="col">Energy</th><th scope="col">Social</th><th scope="col">Playful</th><th scope="col">Heart</th><th scope="col">Mind</th><th scope="col">Drive</th></tr>
+          </thead>
+          <tbody>
+          <tr><th scope="row" class="path-destruction"><span class="cell-sym"><span class="sym" data-sym="destruction"><img class="sym-img" src="images/icons/small/destruction.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-destruction"/></svg></span>The Destruction</span></th><td><span class="axis-num">+0.7</span> <span class="axis-word">Bold</span></td><td><span class="axis-num">-0.4</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">-1.3</span> <span class="axis-word">Serious</span></td><td><span class="axis-num">+1.2</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+0.8</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+1.3</span> <span class="axis-word">Driven</span></td></tr>
+          <tr><th scope="row" class="path-hunt"><span class="cell-sym"><span class="sym" data-sym="hunt"><img class="sym-img" src="images/icons/small/hunt.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hunt"/></svg></span>The Hunt</span></th><td><span class="axis-num">+0.8</span> <span class="axis-word">Bold</span></td><td><span class="axis-num">+0.2</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">-0.2</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+0.5</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+1.0</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+1.1</span> <span class="axis-word">Driven</span></td></tr>
+          <tr><th scope="row" class="path-erudition"><span class="cell-sym"><span class="sym" data-sym="erudition"><img class="sym-img" src="images/icons/small/erudition.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-erudition"/></svg></span>The Erudition</span></th><td><span class="axis-num">+0.5</span> <span class="axis-word">Bold</span></td><td><span class="axis-num">+1.0</span> <span class="axis-word">Outgoing</span></td><td><span class="axis-num">+1.3</span> <span class="axis-word">Playful</span></td><td><span class="axis-num">+1.3</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+1.7</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">-0.3</span> <span class="axis-word">Balanced</span></td></tr>
+          <tr><th scope="row" class="path-harmony"><span class="cell-sym"><span class="sym" data-sym="harmony"><img class="sym-img" src="images/icons/small/harmony.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-harmony"/></svg></span>The Harmony</span></th><td><span class="axis-num">-0.5</span> <span class="axis-word">Calm</span></td><td><span class="axis-num">+1.0</span> <span class="axis-word">Outgoing</span></td><td><span class="axis-num">-0.4</span> <span class="axis-word">Serious</span></td><td><span class="axis-num">+0.9</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+1.6</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+0.9</span> <span class="axis-word">Driven</span></td></tr>
+          <tr><th scope="row" class="path-nihility"><span class="cell-sym"><span class="sym" data-sym="nihility"><img class="sym-img" src="images/icons/small/nihility.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-nihility"/></svg></span>The Nihility</span></th><td><span class="axis-num">+0.0</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+0.0</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+0.2</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+0.5</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+1.3</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+0.9</span> <span class="axis-word">Driven</span></td></tr>
+          <tr><th scope="row" class="path-preservation"><span class="cell-sym"><span class="sym" data-sym="preservation"><img class="sym-img" src="images/icons/small/preservation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-preservation"/></svg></span>The Preservation</span></th><td><span class="axis-num">+0.2</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+1.3</span> <span class="axis-word">Outgoing</span></td><td><span class="axis-num">-1.0</span> <span class="axis-word">Serious</span></td><td><span class="axis-num">+2.3</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+0.3</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+1.5</span> <span class="axis-word">Driven</span></td></tr>
+          <tr><th scope="row" class="path-abundance"><span class="cell-sym"><span class="sym" data-sym="abundance"><img class="sym-img" src="images/icons/small/abundance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-abundance"/></svg></span>The Abundance</span></th><td><span class="axis-num">-2.1</span> <span class="axis-word">Calm</span></td><td><span class="axis-num">+0.3</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+0.3</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+2.7</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+0.7</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">-0.4</span> <span class="axis-word">Easygoing</span></td></tr>
+          <tr><th scope="row" class="path-remembrance"><span class="cell-sym"><span class="sym" data-sym="remembrance"><img class="sym-img" src="images/icons/small/remembrance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-remembrance"/></svg></span>The Remembrance</span></th><td><span class="axis-num">-1.4</span> <span class="axis-word">Calm</span></td><td><span class="axis-num">+0.0</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+0.3</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+3.1</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+0.6</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">-0.3</span> <span class="axis-word">Balanced</span></td></tr>
+          <tr><th scope="row" class="path-elation"><span class="cell-sym"><span class="sym" data-sym="elation"><img class="sym-img" src="images/icons/small/elation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-elation"/></svg></span>The Elation</span></th><td><span class="axis-num">+0.2</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+0.5</span> <span class="axis-word">Outgoing</span></td><td><span class="axis-num">+2.8</span> <span class="axis-word">Playful</span></td><td><span class="axis-num">-0.5</span> <span class="axis-word">Detached</span></td><td><span class="axis-num">+1.5</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+0.5</span> <span class="axis-word">Driven</span></td></tr>
+          <tr><th scope="row" class="elem-pyro"><span class="cell-sym"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></th><td><span class="axis-num">+1.2</span> <span class="axis-word">Bold</span></td><td><span class="axis-num">+1.2</span> <span class="axis-word">Outgoing</span></td><td><span class="axis-num">+0.6</span> <span class="axis-word">Playful</span></td><td><span class="axis-num">+1.9</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+1.0</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+0.3</span> <span class="axis-word">Balanced</span></td></tr>
+          <tr><th scope="row" class="elem-hydro"><span class="cell-sym"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></th><td><span class="axis-num">-0.2</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+0.7</span> <span class="axis-word">Outgoing</span></td><td><span class="axis-num">+0.2</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+2.3</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+1.1</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+0.1</span> <span class="axis-word">Balanced</span></td></tr>
+          <tr><th scope="row" class="elem-anemo"><span class="cell-sym"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></th><td><span class="axis-num">-0.2</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+0.2</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">-0.2</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+1.3</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+1.1</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+0.5</span> <span class="axis-word">Driven</span></td></tr>
+          <tr><th scope="row" class="elem-electro"><span class="cell-sym"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></th><td><span class="axis-num">+0.5</span> <span class="axis-word">Bold</span></td><td><span class="axis-num">+0.6</span> <span class="axis-word">Outgoing</span></td><td><span class="axis-num">-0.8</span> <span class="axis-word">Serious</span></td><td><span class="axis-num">+1.1</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+0.8</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+1.0</span> <span class="axis-word">Driven</span></td></tr>
+          <tr><th scope="row" class="elem-dendro"><span class="cell-sym"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></th><td><span class="axis-num">-0.8</span> <span class="axis-word">Calm</span></td><td><span class="axis-num">+0.0</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">-1.2</span> <span class="axis-word">Serious</span></td><td><span class="axis-num">+1.4</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+1.9</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+1.0</span> <span class="axis-word">Driven</span></td></tr>
+          <tr><th scope="row" class="elem-cryo"><span class="cell-sym"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></th><td><span class="axis-num">-0.1</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">-1.5</span> <span class="axis-word">Reserved</span></td><td><span class="axis-num">-1.2</span> <span class="axis-word">Serious</span></td><td><span class="axis-num">+0.8</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+0.7</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+1.1</span> <span class="axis-word">Driven</span></td></tr>
+          <tr><th scope="row" class="elem-geo"><span class="cell-sym"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></th><td><span class="axis-num">-0.2</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+0.4</span> <span class="axis-word">Outgoing</span></td><td><span class="axis-num">-0.1</span> <span class="axis-word">Balanced</span></td><td><span class="axis-num">+1.4</span> <span class="axis-word">Caring</span></td><td><span class="axis-num">+1.6</span> <span class="axis-word">Analytical</span></td><td><span class="axis-num">+0.9</span> <span class="axis-word">Driven</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <nav aria-label="Footer navigation">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="starrail.html">Star Rail</a></li>
+        <li><a href="genshin.html">Genshin</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="archetypes.html">Archetypes</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="team.html">Team Builder</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="feedback.html">Terminal Log</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 HoyoMatch &bull; Neural Calibration Project &bull; Fan-made, not affiliated with HoYoverse &bull; Game art &copy; HoYoverse</p>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

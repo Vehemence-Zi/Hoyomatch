@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HoyoMatch | Genshin Impact Elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-genshin.css">
+</head>
+<body class="theme-genshin" data-game="genshin">
+
+  <!-- Original Path / Element symbols, reused with <use href="#i-name"> -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-pyro" viewBox="0 0 24 24"><path d="M12 2c1.2 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.8-5 3-6c0 2 1 3.2 2.2 3.2C11 7.5 10 5 12 2z"/></symbol>
+    <symbol id="i-hydro" viewBox="0 0 24 24"><path d="M12 2.5c4 5 7 8.8 7 12.5a7 7 0 0 1-14 0c0-3.7 3-7.5 7-12.5z"/><path d="M8.5 15a3.5 3.5 0 0 0 3.5 3.5"/></symbol>
+    <symbol id="i-anemo" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></symbol>
+    <symbol id="i-electro" viewBox="0 0 24 24"><path d="M13.5 2L5 13.5h6.5L10 22l9-11.5h-6.5z"/></symbol>
+    <symbol id="i-dendro" viewBox="0 0 24 24"><path d="M5 19C5 9.5 11 4 20 4c0 9-5.5 15-15 15z"/><path d="M5 19l9.5-9.5"/></symbol>
+    <symbol id="i-cryo" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 3.8l3 2l3-2M9 20.2l3-2l3 2"/></symbol>
+    <symbol id="i-geo" viewBox="0 0 24 24"><path d="M12 2l7 6.5L12 22L5 8.5z"/><path d="M5 8.5h14M9 8.5l3 13.5l3-13.5"/></symbol>
+    <symbol id="i-multi" viewBox="0 0 24 24"><path d="M12 2l2 7l7-2l-5 5l5 5l-7-2l-2 7l-2-7l-7 2l5-5l-5-5l7 2z"/></symbol>
+  </svg>
+
+  <header>
+    <div class="brand-wrapper">
+      <div class="brand-badge">TEYVAT // CELESTIA</div>
+      <div class="brand-title">Hoyo<span>Match</span></div>
+    </div>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="index.html">
+            <img class="nav-thumb" src="images/nav-home.png" alt="Home icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 01</span>
+              <span class="nav-name">Command</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="starrail.html">
+            <img class="nav-thumb" src="images/nav-starrail.png" alt="Honkai: Star Rail icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 02</span>
+              <span class="nav-name">Astral Paths</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="genshin.html" class="active" aria-current="page">
+            <img class="nav-thumb" src="images/nav-genshin.png" alt="Genshin Impact icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 03</span>
+              <span class="nav-name">Teyvat Codex</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="quiz.html">
+            <img class="nav-thumb" src="images/nav-quiz.png" alt="Quiz icon">
+            <span class="nav-label">
+              <span class="nav-tag">Nav 04</span>
+              <span class="nav-name">Assessment</span>
+            </span>
+          </a>
+        </li>
+        <li class="nav-item nav-more">
+          <details>
+            <summary>
+              <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="nav-label">
+                <span class="nav-tag">Nav 05</span>
+                <span class="nav-name">More</span>
+              </span>
+            </summary>
+            <ul class="nav-dropdown">
+            <li><a href="archetypes.html">Archetypes</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="team.html">Team Builder</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="feedback.html">Terminal Log (Comments)</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-viewport">
+
+    <section class="page-hero" aria-labelledby="page-title">
+      <span class="page-tagline">Teyvat Archive</span>
+      <h1 class="page-title" id="page-title">The Seven Elements</h1>
+      <p class="page-desc">Each element of Teyvat answers to an Archon and to the ideals of the people who wield it. Open an element's dossier, then click any character for their full profile.</p>
+      <ul class="hero-stats">
+        <li><strong>124</strong> Playable characters</li>
+        <li><strong>7</strong> Archons</li>
+        <li><strong>v7.2</strong> Roster version</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="overview-heading">
+      <h2 class="section-headline" id="overview-heading">Choose an Element</h2>
+      <ul class="overview-grid">
+        <li>
+          <article class="overview-card elem-pyro">
+            <span class="overview-sigil"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span></span>
+            <h3>Pyro</h3>
+            <p class="overview-sub">Archon: <strong>Mavuika</strong><br>Nation: Natlan</p>
+            <span class="overview-badge">Ideal: War</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="pyro">Open dossier</button>
+              <a class="link-roster" href="#roster-pyro">18 Characters &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card elem-hydro">
+            <span class="overview-sigil"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span></span>
+            <h3>Hydro</h3>
+            <p class="overview-sub">Archon: <strong>Furina (Focalors)</strong><br>Nation: Fontaine</p>
+            <span class="overview-badge">Ideal: Justice</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="hydro">Open dossier</button>
+              <a class="link-roster" href="#roster-hydro">17 Characters &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card elem-anemo">
+            <span class="overview-sigil"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span></span>
+            <h3>Anemo</h3>
+            <p class="overview-sub">Archon: <strong>Venti (Barbatos)</strong><br>Nation: Mondstadt</p>
+            <span class="overview-badge">Ideal: Freedom</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="anemo">Open dossier</button>
+              <a class="link-roster" href="#roster-anemo">19 Characters &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card elem-electro">
+            <span class="overview-sigil"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span></span>
+            <h3>Electro</h3>
+            <p class="overview-sub">Archon: <strong>Raiden Shogun (Ei)</strong><br>Nation: Inazuma</p>
+            <span class="overview-badge">Ideal: Eternity</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="electro">Open dossier</button>
+              <a class="link-roster" href="#roster-electro">21 Characters &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card elem-dendro">
+            <span class="overview-sigil"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span></span>
+            <h3>Dendro</h3>
+            <p class="overview-sub">Archon: <strong>Nahida (Lesser Lord Kusanali)</strong><br>Nation: Sumeru</p>
+            <span class="overview-badge">Ideal: Wisdom</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="dendro">Open dossier</button>
+              <a class="link-roster" href="#roster-dendro">12 Characters &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card elem-cryo">
+            <span class="overview-sigil"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span></span>
+            <h3>Cryo</h3>
+            <p class="overview-sub">Archon: <strong>The Tsaritsa</strong><br>Nation: Snezhnaya</p>
+            <span class="overview-badge">Ideal: Love</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="cryo">Open dossier</button>
+              <a class="link-roster" href="#roster-cryo">21 Characters &darr;</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="overview-card elem-geo">
+            <span class="overview-sigil"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span></span>
+            <h3>Geo</h3>
+            <p class="overview-sub">Archon: <strong>Zhongli (Morax)</strong><br>Nation: Liyue</p>
+            <span class="overview-badge">Ideal: Contracts</span>
+            <div class="overview-actions">
+              <button class="btn-dossier" type="button" data-dossier="geo">Open dossier</button>
+              <a class="link-roster" href="#roster-geo">14 Characters &darr;</a>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="roster-heading">
+      <h2 class="section-headline" id="roster-heading">Character Roster</h2>
+      <p class="roster-intro">Click any character to open their profile. Both Travelers, Aether and Lumine, can switch elements, so they have their own group at the end.</p>
+
+      <div class="roster-tools">
+        <div class="roster-search">
+          <label for="roster-search">Search by name</label>
+          <input type="search" id="roster-search" placeholder="e.g. Furina" autocomplete="off">
+        </div>
+        <p class="roster-status" id="roster-status" aria-live="polite">124 characters</p>
+      </div>
+
+      <section class="roster-group elem-pyro" id="roster-pyro" aria-labelledby="roster-pyro-title">
+        <h3 class="roster-heading" id="roster-pyro-title">
+          <span class="roster-name"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span>
+          <span class="roster-count">18</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="amber">
+            <button class="char-card" type="button" data-char="amber" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AM<img class="char-icon" src="images/characters/genshin/amber.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/7/75/Amber_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Amber_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Amber</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="arlecchino">
+            <button class="char-card" type="button" data-char="arlecchino" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AR<img class="char-icon" src="images/characters/genshin/arlecchino.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/9a/Arlecchino_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Arlecchino_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Arlecchino</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="bennett">
+            <button class="char-card" type="button" data-char="bennett" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">BE<img class="char-icon" src="images/characters/genshin/bennett.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/7/79/Bennett_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Bennett_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Bennett</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="chevreuse">
+            <button class="char-card" type="button" data-char="chevreuse" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CH<img class="char-icon" src="images/characters/genshin/chevreuse.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/8/8a/Chevreuse_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Chevreuse_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Chevreuse</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="dehya">
+            <button class="char-card" type="button" data-char="dehya" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">DE<img class="char-icon" src="images/characters/genshin/dehya.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/3/3f/Dehya_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Dehya_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Dehya</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="diluc">
+            <button class="char-card" type="button" data-char="diluc" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">DI<img class="char-icon" src="images/characters/genshin/diluc.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/3/3d/Diluc_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Diluc_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Diluc</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="durin">
+            <button class="char-card" type="button" data-char="durin" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">DU<img class="char-icon" src="images/characters/genshin/durin.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/b/ba/Durin_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Durin_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Durin</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="gaming">
+            <button class="char-card" type="button" data-char="gaming" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">GA<img class="char-icon" src="images/characters/genshin/gaming.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/7/77/Gaming_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Gaming_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Gaming</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="hu tao">
+            <button class="char-card" type="button" data-char="hu-tao" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">HT<img class="char-icon" src="images/characters/genshin/hu-tao.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/e/e9/Hu_Tao_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Hu_Tao_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Hu Tao</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="klee">
+            <button class="char-card" type="button" data-char="klee" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KL<img class="char-icon" src="images/characters/genshin/klee.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/9c/Klee_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Klee_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Klee</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="lyney">
+            <button class="char-card" type="button" data-char="lyney" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LY<img class="char-icon" src="images/characters/genshin/lyney.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/b/b2/Lyney_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Lyney_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Lyney</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="mavuika">
+            <button class="char-card" type="button" data-char="mavuika" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">MA<img class="char-icon" src="images/characters/genshin/mavuika.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/d/da/Mavuika_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Mavuika_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Mavuika</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="nicole">
+            <button class="char-card" type="button" data-char="nicole" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">NI<img class="char-icon" src="images/characters/genshin/nicole.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/a0/Nicole_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Nicole_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Nicole</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="thoma">
+            <button class="char-card" type="button" data-char="thoma" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TH<img class="char-icon" src="images/characters/genshin/thoma.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/5/5b/Thoma_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Thoma_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Thoma</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="xiangling">
+            <button class="char-card" type="button" data-char="xiangling" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">XI<img class="char-icon" src="images/characters/genshin/xiangling.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/3/39/Xiangling_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Xiangling_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Xiangling</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="xinyan">
+            <button class="char-card" type="button" data-char="xinyan" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">XI<img class="char-icon" src="images/characters/genshin/xinyan.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/2/24/Xinyan_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Xinyan_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Xinyan</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="yanfei">
+            <button class="char-card" type="button" data-char="yanfei" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">YA<img class="char-icon" src="images/characters/genshin/yanfei.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/5/54/Yanfei_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Yanfei_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Yanfei</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="yoimiya">
+            <button class="char-card" type="button" data-char="yoimiya" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">YO<img class="char-icon" src="images/characters/genshin/yoimiya.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/8/88/Yoimiya_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Yoimiya_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Yoimiya</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/small/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span>Pyro</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group elem-hydro" id="roster-hydro" aria-labelledby="roster-hydro-title">
+        <h3 class="roster-heading" id="roster-hydro-title">
+          <span class="roster-name"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span>
+          <span class="roster-count">17</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="aino">
+            <button class="char-card" type="button" data-char="aino" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AI<img class="char-icon" src="images/characters/genshin/aino.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/a3/Aino_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Aino_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Aino</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="barbara">
+            <button class="char-card" type="button" data-char="barbara" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">BA<img class="char-icon" src="images/characters/genshin/barbara.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/6/6a/Barbara_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Barbara_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Barbara</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="candace">
+            <button class="char-card" type="button" data-char="candace" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CA<img class="char-icon" src="images/characters/genshin/candace.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/d/dd/Candace_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Candace_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Candace</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="columbina">
+            <button class="char-card" type="button" data-char="columbina" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CO<img class="char-icon" src="images/characters/genshin/columbina.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/3/35/Columbina_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Columbina_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Columbina</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="dahlia">
+            <button class="char-card" type="button" data-char="dahlia" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">DA<img class="char-icon" src="images/characters/genshin/dahlia.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/6/6d/Dahlia_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Dahlia_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Dahlia</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="furina">
+            <button class="char-card" type="button" data-char="furina" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">FU<img class="char-icon" src="images/characters/genshin/furina.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/e/e6/Furina_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Furina_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Furina</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="kamisato ayato">
+            <button class="char-card" type="button" data-char="kamisato-ayato" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KA<img class="char-icon" src="images/characters/genshin/kamisato-ayato.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/2/27/Kamisato_Ayato_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Kamisato_Ayato_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Kamisato Ayato</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="mona">
+            <button class="char-card" type="button" data-char="mona" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">MO<img class="char-icon" src="images/characters/genshin/mona.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/4/41/Mona_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Mona_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Mona</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="mualani">
+            <button class="char-card" type="button" data-char="mualani" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">MU<img class="char-icon" src="images/characters/genshin/mualani.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/0/0b/Mualani_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Mualani_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Mualani</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="neuvillette">
+            <button class="char-card" type="button" data-char="neuvillette" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">NE<img class="char-icon" src="images/characters/genshin/neuvillette.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/2/21/Neuvillette_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Neuvillette_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Neuvillette</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="nilou">
+            <button class="char-card" type="button" data-char="nilou" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">NI<img class="char-icon" src="images/characters/genshin/nilou.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/5/58/Nilou_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Nilou_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Nilou</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="sangonomiya kokomi">
+            <button class="char-card" type="button" data-char="sangonomiya-kokomi" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SK<img class="char-icon" src="images/characters/genshin/sangonomiya-kokomi.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/f/ff/Sangonomiya_Kokomi_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Sangonomiya_Kokomi_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Sangonomiya Kokomi</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="sigewinne">
+            <button class="char-card" type="button" data-char="sigewinne" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SI<img class="char-icon" src="images/characters/genshin/sigewinne.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/3/37/Sigewinne_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Sigewinne_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Sigewinne</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="tartaglia">
+            <button class="char-card" type="button" data-char="tartaglia" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TA<img class="char-icon" src="images/characters/genshin/tartaglia.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/8/85/Tartaglia_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Tartaglia_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Tartaglia</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="vodyanitsa">
+            <button class="char-card" type="button" data-char="vodyanitsa" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">VO<img class="char-icon" src="images/characters/genshin/vodyanitsa.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/97/Vodyanitsa_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Vodyanitsa_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Vodyanitsa</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="xingqiu">
+            <button class="char-card" type="button" data-char="xingqiu" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">XI<img class="char-icon" src="images/characters/genshin/xingqiu.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/d/d4/Xingqiu_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Xingqiu_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Xingqiu</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="yelan">
+            <button class="char-card" type="button" data-char="yelan" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">YE<img class="char-icon" src="images/characters/genshin/yelan.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/d/d3/Yelan_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Yelan_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Yelan</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/small/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span>Hydro</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group elem-anemo" id="roster-anemo" aria-labelledby="roster-anemo-title">
+        <h3 class="roster-heading" id="roster-anemo-title">
+          <span class="roster-name"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span>
+          <span class="roster-count">19</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="chasca">
+            <button class="char-card" type="button" data-char="chasca" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CH<img class="char-icon" src="images/characters/genshin/chasca.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/0/03/Chasca_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Chasca_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Chasca</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="faruzan">
+            <button class="char-card" type="button" data-char="faruzan" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">FA<img class="char-icon" src="images/characters/genshin/faruzan.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/b/b2/Faruzan_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Faruzan_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Faruzan</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="ifa">
+            <button class="char-card" type="button" data-char="ifa" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">IF<img class="char-icon" src="images/characters/genshin/ifa.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/5/5f/Ifa_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Ifa_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Ifa</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="jahoda">
+            <button class="char-card" type="button" data-char="jahoda" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">JA<img class="char-icon" src="images/characters/genshin/jahoda.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/b/bf/Jahoda_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Jahoda_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Jahoda</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="jean">
+            <button class="char-card" type="button" data-char="jean" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">JE<img class="char-icon" src="images/characters/genshin/jean.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/6/64/Jean_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Jean_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Jean</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="kaedehara kazuha">
+            <button class="char-card" type="button" data-char="kaedehara-kazuha" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KK<img class="char-icon" src="images/characters/genshin/kaedehara-kazuha.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/e/e3/Kaedehara_Kazuha_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Kaedehara_Kazuha_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Kaedehara Kazuha</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="lan yan">
+            <button class="char-card" type="button" data-char="lan-yan" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LY<img class="char-icon" src="images/characters/genshin/lan-yan.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/e/e6/Lan_Yan_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Lan_Yan_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Lan Yan</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="lynette">
+            <button class="char-card" type="button" data-char="lynette" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LY<img class="char-icon" src="images/characters/genshin/lynette.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/ad/Lynette_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Lynette_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Lynette</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="prune">
+            <button class="char-card" type="button" data-char="prune" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">PR<img class="char-icon" src="images/characters/genshin/prune.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/99/Prune_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Prune_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Prune</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="sayu">
+            <button class="char-card" type="button" data-char="sayu" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SA<img class="char-icon" src="images/characters/genshin/sayu.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/2/22/Sayu_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Sayu_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Sayu</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="shikanoin heizou">
+            <button class="char-card" type="button" data-char="shikanoin-heizou" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SH<img class="char-icon" src="images/characters/genshin/shikanoin-heizou.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/2/20/Shikanoin_Heizou_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Shikanoin_Heizou_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Shikanoin Heizou</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="sucrose">
+            <button class="char-card" type="button" data-char="sucrose" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SU<img class="char-icon" src="images/characters/genshin/sucrose.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/0/0e/Sucrose_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Sucrose_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Sucrose</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="varka">
+            <button class="char-card" type="button" data-char="varka" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">VA<img class="char-icon" src="images/characters/genshin/varka.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/98/Varka_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Varka_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Varka</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="venti">
+            <button class="char-card" type="button" data-char="venti" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">VE<img class="char-icon" src="images/characters/genshin/venti.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/f/f1/Venti_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Venti_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Venti</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="vesna">
+            <button class="char-card" type="button" data-char="vesna" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">VE<img class="char-icon" src="images/characters/genshin/vesna.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/95/Vesna_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Vesna_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Vesna</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="wanderer">
+            <button class="char-card" type="button" data-char="wanderer" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">WA<img class="char-icon" src="images/characters/genshin/wanderer.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/f/f8/Wanderer_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Wanderer_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Wanderer</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="xianyun">
+            <button class="char-card" type="button" data-char="xianyun" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">XI<img class="char-icon" src="images/characters/genshin/xianyun.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/d/d3/Xianyun_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Xianyun_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Xianyun</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="xiao">
+            <button class="char-card" type="button" data-char="xiao" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">XI<img class="char-icon" src="images/characters/genshin/xiao.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/f/fd/Xiao_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Xiao_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Xiao</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="yumemizuki mizuki">
+            <button class="char-card" type="button" data-char="yumemizuki-mizuki" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">YM<img class="char-icon" src="images/characters/genshin/yumemizuki-mizuki.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/f/f6/Yumemizuki_Mizuki_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Yumemizuki_Mizuki_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Yumemizuki Mizuki</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/small/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span>Anemo</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group elem-electro" id="roster-electro" aria-labelledby="roster-electro-title">
+        <h3 class="roster-heading" id="roster-electro-title">
+          <span class="roster-name"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span>
+          <span class="roster-count">21</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="alyosha">
+            <button class="char-card" type="button" data-char="alyosha" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AL<img class="char-icon" src="images/characters/genshin/alyosha.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/1/1d/Alyosha_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Alyosha_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Alyosha</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="beidou">
+            <button class="char-card" type="button" data-char="beidou" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">BE<img class="char-icon" src="images/characters/genshin/beidou.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/e/e1/Beidou_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Beidou_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Beidou</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="clorinde">
+            <button class="char-card" type="button" data-char="clorinde" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CL<img class="char-icon" src="images/characters/genshin/clorinde.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/5/5b/Clorinde_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Clorinde_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Clorinde</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="cyno">
+            <button class="char-card" type="button" data-char="cyno" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CY<img class="char-icon" src="images/characters/genshin/cyno.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/3/31/Cyno_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Cyno_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Cyno</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="dori">
+            <button class="char-card" type="button" data-char="dori" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">DO<img class="char-icon" src="images/characters/genshin/dori.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/5/54/Dori_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Dori_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Dori</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="fischl">
+            <button class="char-card" type="button" data-char="fischl" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">FI<img class="char-icon" src="images/characters/genshin/fischl.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/9a/Fischl_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Fischl_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Fischl</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="flins">
+            <button class="char-card" type="button" data-char="flins" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">FL<img class="char-icon" src="images/characters/genshin/flins.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/af/Flins_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Flins_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Flins</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="iansan">
+            <button class="char-card" type="button" data-char="iansan" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">IA<img class="char-icon" src="images/characters/genshin/iansan.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/3/38/Iansan_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Iansan_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Iansan</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="ineffa">
+            <button class="char-card" type="button" data-char="ineffa" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">IN<img class="char-icon" src="images/characters/genshin/ineffa.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/0/0b/Ineffa_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Ineffa_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Ineffa</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="keqing">
+            <button class="char-card" type="button" data-char="keqing" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KE<img class="char-icon" src="images/characters/genshin/keqing.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/5/52/Keqing_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Keqing_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Keqing</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="kujou sara">
+            <button class="char-card" type="button" data-char="kujou-sara" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KS<img class="char-icon" src="images/characters/genshin/kujou-sara.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/d/df/Kujou_Sara_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Kujou_Sara_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Kujou Sara</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="kuki shinobu">
+            <button class="char-card" type="button" data-char="kuki-shinobu" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KS<img class="char-icon" src="images/characters/genshin/kuki-shinobu.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/b/b3/Kuki_Shinobu_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Kuki_Shinobu_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Kuki Shinobu</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="lisa">
+            <button class="char-card" type="button" data-char="lisa" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LI<img class="char-icon" src="images/characters/genshin/lisa.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/6/65/Lisa_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Lisa_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Lisa</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="mitya">
+            <button class="char-card" type="button" data-char="mitya" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">MI<img class="char-icon" src="images/characters/genshin/mitya.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/f/fd/Mitya_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Mitya_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Mitya</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="ororon">
+            <button class="char-card" type="button" data-char="ororon" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">OR<img class="char-icon" src="images/characters/genshin/ororon.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/5/5e/Ororon_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Ororon_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Ororon</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="raiden shogun">
+            <button class="char-card" type="button" data-char="raiden-shogun" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">RS<img class="char-icon" src="images/characters/genshin/raiden-shogun.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/2/24/Raiden_Shogun_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Raiden_Shogun_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Raiden Shogun</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="razor">
+            <button class="char-card" type="button" data-char="razor" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">RA<img class="char-icon" src="images/characters/genshin/razor.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/b/b8/Razor_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Razor_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Razor</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="sethos">
+            <button class="char-card" type="button" data-char="sethos" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SE<img class="char-icon" src="images/characters/genshin/sethos.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/90/Sethos_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Sethos_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Sethos</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="valeriy">
+            <button class="char-card" type="button" data-char="valeriy" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">VA<img class="char-icon" src="images/characters/genshin/valeriy.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/3/32/Valeriy_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Valeriy_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Valeriy</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="varesa">
+            <button class="char-card" type="button" data-char="varesa" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">VA<img class="char-icon" src="images/characters/genshin/varesa.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/d/dd/Varesa_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Varesa_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Varesa</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="yae miko">
+            <button class="char-card" type="button" data-char="yae-miko" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">YM<img class="char-icon" src="images/characters/genshin/yae-miko.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/b/ba/Yae_Miko_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Yae_Miko_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Yae Miko</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/small/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span>Electro</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group elem-dendro" id="roster-dendro" aria-labelledby="roster-dendro-title">
+        <h3 class="roster-heading" id="roster-dendro-title">
+          <span class="roster-name"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span>
+          <span class="roster-count">12</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="alhaitham">
+            <button class="char-card" type="button" data-char="alhaitham" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AL<img class="char-icon" src="images/characters/genshin/alhaitham.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/2/2c/Alhaitham_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Alhaitham_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Alhaitham</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="baizhu">
+            <button class="char-card" type="button" data-char="baizhu" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">BA<img class="char-icon" src="images/characters/genshin/baizhu.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/c/cb/Baizhu_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Baizhu_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Baizhu</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="collei">
+            <button class="char-card" type="button" data-char="collei" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CO<img class="char-icon" src="images/characters/genshin/collei.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/a2/Collei_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Collei_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Collei</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="emilie">
+            <button class="char-card" type="button" data-char="emilie" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">EM<img class="char-icon" src="images/characters/genshin/emilie.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/aa/Emilie_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Emilie_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Emilie</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="kaveh">
+            <button class="char-card" type="button" data-char="kaveh" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KA<img class="char-icon" src="images/characters/genshin/kaveh.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/1/1f/Kaveh_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Kaveh_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Kaveh</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="kinich">
+            <button class="char-card" type="button" data-char="kinich" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KI<img class="char-icon" src="images/characters/genshin/kinich.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/9a/Kinich_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Kinich_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Kinich</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="kirara">
+            <button class="char-card" type="button" data-char="kirara" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KI<img class="char-icon" src="images/characters/genshin/kirara.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/b/b6/Kirara_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Kirara_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Kirara</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="lauma">
+            <button class="char-card" type="button" data-char="lauma" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LA<img class="char-icon" src="images/characters/genshin/lauma.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/2/27/Lauma_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Lauma_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Lauma</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="nahida">
+            <button class="char-card" type="button" data-char="nahida" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">NA<img class="char-icon" src="images/characters/genshin/nahida.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/f/f9/Nahida_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Nahida_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Nahida</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="nefer">
+            <button class="char-card" type="button" data-char="nefer" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">NE<img class="char-icon" src="images/characters/genshin/nefer.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/5/5b/Nefer_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Nefer_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Nefer</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="tighnari">
+            <button class="char-card" type="button" data-char="tighnari" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">TI<img class="char-icon" src="images/characters/genshin/tighnari.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/8/87/Tighnari_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Tighnari_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Tighnari</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="yaoyao">
+            <button class="char-card" type="button" data-char="yaoyao" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">YA<img class="char-icon" src="images/characters/genshin/yaoyao.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/8/83/Yaoyao_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Yaoyao_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Yaoyao</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/small/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span>Dendro</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group elem-cryo" id="roster-cryo" aria-labelledby="roster-cryo-title">
+        <h3 class="roster-heading" id="roster-cryo-title">
+          <span class="roster-name"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span>
+          <span class="roster-count">21</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="aloy">
+            <button class="char-card" type="button" data-char="aloy" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AL<img class="char-icon" src="images/characters/genshin/aloy.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/e/e5/Aloy_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Aloy_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Aloy</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="charlotte">
+            <button class="char-card" type="button" data-char="charlotte" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CH<img class="char-icon" src="images/characters/genshin/charlotte.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/d/d2/Charlotte_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Charlotte_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Charlotte</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="chongyun">
+            <button class="char-card" type="button" data-char="chongyun" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CH<img class="char-icon" src="images/characters/genshin/chongyun.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/3/35/Chongyun_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Chongyun_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Chongyun</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="citlali">
+            <button class="char-card" type="button" data-char="citlali" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CI<img class="char-icon" src="images/characters/genshin/citlali.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/d/dd/Citlali_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Citlali_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Citlali</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="diona">
+            <button class="char-card" type="button" data-char="diona" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">DI<img class="char-icon" src="images/characters/genshin/diona.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/4/40/Diona_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Diona_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Diona</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="escoffier">
+            <button class="char-card" type="button" data-char="escoffier" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">ES<img class="char-icon" src="images/characters/genshin/escoffier.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/2/2a/Escoffier_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Escoffier_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Escoffier</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="eula">
+            <button class="char-card" type="button" data-char="eula" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">EU<img class="char-icon" src="images/characters/genshin/eula.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/af/Eula_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Eula_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Eula</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="freminet">
+            <button class="char-card" type="button" data-char="freminet" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">FR<img class="char-icon" src="images/characters/genshin/freminet.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/e/ee/Freminet_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Freminet_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Freminet</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="ganyu">
+            <button class="char-card" type="button" data-char="ganyu" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">GA<img class="char-icon" src="images/characters/genshin/ganyu.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/7/79/Ganyu_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Ganyu_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Ganyu</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="kaeya">
+            <button class="char-card" type="button" data-char="kaeya" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KA<img class="char-icon" src="images/characters/genshin/kaeya.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/b/b6/Kaeya_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Kaeya_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Kaeya</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="kamisato ayaka">
+            <button class="char-card" type="button" data-char="kamisato-ayaka" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KA<img class="char-icon" src="images/characters/genshin/kamisato-ayaka.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/5/51/Kamisato_Ayaka_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Kamisato_Ayaka_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Kamisato Ayaka</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="layla">
+            <button class="char-card" type="button" data-char="layla" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LA<img class="char-icon" src="images/characters/genshin/layla.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/1/1a/Layla_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Layla_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Layla</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="lohen">
+            <button class="char-card" type="button" data-char="lohen" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LO<img class="char-icon" src="images/characters/genshin/lohen.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/8/86/Lohen_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Lohen_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Lohen</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="mika">
+            <button class="char-card" type="button" data-char="mika" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">MI<img class="char-icon" src="images/characters/genshin/mika.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/d/dd/Mika_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Mika_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Mika</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="odette">
+            <button class="char-card" type="button" data-char="odette" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">OD<img class="char-icon" src="images/characters/genshin/odette.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/8/87/Odette_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Odette_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Odette</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="qiqi">
+            <button class="char-card" type="button" data-char="qiqi" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">QI<img class="char-icon" src="images/characters/genshin/qiqi.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/b/b3/Qiqi_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Qiqi_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Qiqi</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="rosaria">
+            <button class="char-card" type="button" data-char="rosaria" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">RO<img class="char-icon" src="images/characters/genshin/rosaria.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/3/35/Rosaria_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Rosaria_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Rosaria</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="sandrone">
+            <button class="char-card" type="button" data-char="sandrone" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SA<img class="char-icon" src="images/characters/genshin/sandrone.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/c/c8/Sandrone_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Sandrone_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Sandrone</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="shenhe">
+            <button class="char-card" type="button" data-char="shenhe" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SH<img class="char-icon" src="images/characters/genshin/shenhe.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/af/Shenhe_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Shenhe_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Shenhe</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="skirk">
+            <button class="char-card" type="button" data-char="skirk" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">SK<img class="char-icon" src="images/characters/genshin/skirk.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/0/03/Skirk_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Skirk_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Skirk</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="wriothesley">
+            <button class="char-card" type="button" data-char="wriothesley" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">WR<img class="char-icon" src="images/characters/genshin/wriothesley.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/b/bb/Wriothesley_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Wriothesley_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Wriothesley</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/small/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span>Cryo</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group elem-geo" id="roster-geo" aria-labelledby="roster-geo-title">
+        <h3 class="roster-heading" id="roster-geo-title">
+          <span class="roster-name"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span>
+          <span class="roster-count">14</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="albedo">
+            <button class="char-card" type="button" data-char="albedo" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AL<img class="char-icon" src="images/characters/genshin/albedo.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/3/30/Albedo_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Albedo_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Albedo</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="arataki itto">
+            <button class="char-card" type="button" data-char="arataki-itto" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AI<img class="char-icon" src="images/characters/genshin/arataki-itto.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/7/7b/Arataki_Itto_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Arataki_Itto_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Arataki Itto</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="chiori">
+            <button class="char-card" type="button" data-char="chiori" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">CH<img class="char-icon" src="images/characters/genshin/chiori.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/8/88/Chiori_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Chiori_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Chiori</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="gorou">
+            <button class="char-card" type="button" data-char="gorou" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">GO<img class="char-icon" src="images/characters/genshin/gorou.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/f/fe/Gorou_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Gorou_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Gorou</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="illuga">
+            <button class="char-card" type="button" data-char="illuga" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">IL<img class="char-icon" src="images/characters/genshin/illuga.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/96/Illuga_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Illuga_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Illuga</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="kachina">
+            <button class="char-card" type="button" data-char="kachina" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">KA<img class="char-icon" src="images/characters/genshin/kachina.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/1/1a/Kachina_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Kachina_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Kachina</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="linnea">
+            <button class="char-card" type="button" data-char="linnea" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LI<img class="char-icon" src="images/characters/genshin/linnea.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/a9/Linnea_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Linnea_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Linnea</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="navia">
+            <button class="char-card" type="button" data-char="navia" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">NA<img class="char-icon" src="images/characters/genshin/navia.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/c/c0/Navia_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Navia_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Navia</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="ningguang">
+            <button class="char-card" type="button" data-char="ningguang" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">NI<img class="char-icon" src="images/characters/genshin/ningguang.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/e/e0/Ningguang_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Ningguang_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Ningguang</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="noelle">
+            <button class="char-card" type="button" data-char="noelle" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">NO<img class="char-icon" src="images/characters/genshin/noelle.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/8/8e/Noelle_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Noelle_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Noelle</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="xilonen">
+            <button class="char-card" type="button" data-char="xilonen" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">XI<img class="char-icon" src="images/characters/genshin/xilonen.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/ab/Xilonen_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Xilonen_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Xilonen</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="yun jin">
+            <button class="char-card" type="button" data-char="yun-jin" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">YJ<img class="char-icon" src="images/characters/genshin/yun-jin.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/9c/Yun_Jin_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Yun_Jin_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Yun Jin</span>
+                <span class="char-meta"><span class="char-rarity rarity-4"><span aria-hidden="true">★★★★</span><span class="visually-hidden">4-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="zhongli">
+            <button class="char-card" type="button" data-char="zhongli" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">ZH<img class="char-icon" src="images/characters/genshin/zhongli.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/a6/Zhongli_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Zhongli_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Zhongli</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="zibai">
+            <button class="char-card" type="button" data-char="zibai" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">ZI<img class="char-icon" src="images/characters/genshin/zibai.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/2/22/Zibai_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Zibai_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Zibai</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/small/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span>Geo</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="roster-group elem-multi" id="roster-multi" aria-labelledby="roster-multi-title">
+        <h3 class="roster-heading" id="roster-multi-title">
+          <span class="roster-name"><span class="sym" data-sym="multi"><img class="sym-img" src="images/icons/small/multi.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-multi"/></svg></span>Multi-Element</span>
+          <span class="roster-count">2</span>
+        </h3>
+        <ul class="roster-list">
+          <li data-search="aether">
+            <button class="char-card" type="button" data-char="aether" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">AE<img class="char-icon" src="images/characters/genshin/aether.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/a/a5/Aether_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Aether_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Aether</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="multi"><img class="sym-img" src="images/icons/small/multi.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-multi"/></svg></span>Multi-Element</span></span>
+              </span>
+            </button>
+          </li>
+          <li data-search="lumine">
+            <button class="char-card" type="button" data-char="lumine" aria-haspopup="dialog">
+              <span class="char-mono" aria-hidden="true">LU<img class="char-icon" src="images/characters/genshin/lumine.png" data-fallback="https://static.wikia.nocookie.net/gensin-impact/images/9/9c/Lumine_Icon.png/revision/latest/scale-to-width-down/256 https://genshin-impact.fandom.com/wiki/Special:FilePath/Lumine_Icon.png" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+              <span class="char-info">
+                <span class="char-name">Lumine</span>
+                <span class="char-meta"><span class="char-rarity rarity-5"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5-star</span></span><span class="char-type"><span class="sym" data-sym="multi"><img class="sym-img" src="images/icons/small/multi.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-multi"/></svg></span>Multi-Element</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- PATH / ELEMENT DOSSIER POP-UP (filled in by profiles.js) -->
+  <dialog class="dossier" id="dossier" aria-labelledby="dossier-title">
+    <div class="dossier-box">
+      <button class="dossier-close" type="button" data-close aria-label="Close dossier">&times;</button>
+      <div class="dossier-head">
+        <span class="dossier-sigil sym" id="dossier-sigil"><img class="sym-img" src="" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href=""/></svg></span>
+        <div>
+          <p class="dossier-tag" id="dossier-tag"></p>
+          <h2 class="dossier-title" id="dossier-title"></h2>
+        </div>
+      </div>
+      <p class="dossier-motto" id="dossier-motto"></p>
+      <div class="dossier-figures">
+        <div>
+          <h3 id="dossier-f1-label"></h3>
+          <p class="figure-name" id="dossier-f1-name"></p>
+          <p class="figure-role" id="dossier-f1-role"></p>
+        </div>
+        <div>
+          <h3 id="dossier-notable-label"></h3>
+          <ul class="notable-list" id="dossier-notable"></ul>
+        </div>
+      </div>
+      <h3 class="dossier-heading">Ideals &amp; Combat Doctrine</h3>
+      <p class="dossier-body" id="dossier-body"></p>
+      <div class="dossier-footer">
+        <button class="btn-tactical btn-small" type="button" data-close>Close Dossier</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- CHARACTER PROFILE POP-UP (filled in by profiles.js) -->
+  <dialog class="char-profile" id="char-profile" aria-labelledby="cp-name">
+    <div class="cp-box">
+      <button class="dossier-close" type="button" data-close aria-label="Close profile">&times;</button>
+      <div class="cp-portrait">
+        <img id="cp-img" src="" alt="" referrerpolicy="no-referrer">
+        <span class="cp-mono" id="cp-mono" aria-hidden="true"></span>
+        <span class="cp-portrait-sigil sym" id="cp-sigil-big"><img class="sym-img" src="" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href=""/></svg></span>
+      </div>
+      <div class="cp-text">
+        <p class="dossier-tag cp-tag"><span class="sym" id="cp-sigil"><img class="sym-img" src="" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href=""/></svg></span><span id="cp-tag"></span></p>
+        <h2 class="dossier-title" id="cp-name"></h2>
+        <p class="cp-rarity" id="cp-rarity"></p>
+        <ul class="cp-traits" id="cp-traits" aria-label="Personality traits"></ul>
+        <dl class="cp-facts">
+          <dt>Affiliation</dt>
+          <dd id="cp-aff"></dd>
+          <dt>Element</dt>
+          <dd id="cp-type"></dd>
+        </dl>
+        <h3 class="dossier-heading">Personality</h3>
+        <p class="dossier-body" id="cp-pers"></p>
+        <h3 class="dossier-heading">Lore</h3>
+        <p class="dossier-body" id="cp-lore"></p>
+        <div class="cp-match">
+          <h3 class="dossier-heading">Personality Match</h3>
+          <p id="cp-match"></p>
+        </div>
+        <div class="dossier-footer">
+          <button class="btn-tactical btn-small" type="button" data-close>Back to Roster</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>
+    <nav aria-label="Footer navigation">
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="starrail.html">Star Rail</a></li>
+        <li><a href="genshin.html">Genshin</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="archetypes.html">Archetypes</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="team.html">Team Builder</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="feedback.html">Terminal Log</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 HoyoMatch &bull; Neural Calibration Project &bull; Fan-made, not affiliated with HoYoverse &bull; Game art &copy; HoYoverse</p>
+  </footer>
+
+  <script type="application/json" id="dossier-data">
+{
+  "pyro": {
+    "accent": "elem-pyro",
+    "icon": "pyro",
+    "tag": "Genshin Element // Natlan",
+    "title": "Pyro",
+    "motto": "\"A burning flame ignited by conviction.\"",
+    "f1Label": "Governing Archon",
+    "f1Name": "Mavuika",
+    "f1Role": "Pyro Archon, God of War (Natlan)",
+    "notableLabel": "Notable Wielders",
+    "notable": [
+      "Hu Tao",
+      "Arlecchino",
+      "Bennett"
+    ],
+    "body": "Pyro answers to burning passion, fearless dreams and a warrior's resolve. In battle it is the great trigger of damage spikes, setting off Vaporize with Hydro and Melt with Cryo."
+  },
+  "hydro": {
+    "accent": "elem-hydro",
+    "icon": "hydro",
+    "tag": "Genshin Element // Fontaine",
+    "title": "Hydro",
+    "motto": "\"Fluid form, unwavering pursuit of justice.\"",
+    "f1Label": "Governing Archon",
+    "f1Name": "Furina (Focalors)",
+    "f1Role": "Former Hydro Archon of Fontaine",
+    "notableLabel": "Notable Wielders",
+    "notable": [
+      "Neuvillette",
+      "Yelan",
+      "Sangonomiya Kokomi"
+    ],
+    "body": "Hydro is the element of justice, empathy and adaptability, flowing from gentle healing to high-pressure jets. It is the backbone of Teyvat's reactions, feeding Bloom, Electro-Charged, Freeze and Vaporize."
+  },
+  "anemo": {
+    "accent": "elem-anemo",
+    "icon": "anemo",
+    "tag": "Genshin Element // Mondstadt",
+    "title": "Anemo",
+    "motto": "\"Unbound as the wandering wind.\"",
+    "f1Label": "Governing Archon",
+    "f1Name": "Venti (Barbatos)",
+    "f1Role": "Anemo Archon, God of Freedom (Mondstadt)",
+    "notableLabel": "Notable Wielders",
+    "notable": [
+      "Kaedehara Kazuha",
+      "Xiao",
+      "Varka"
+    ],
+    "body": "Anemo belongs to those who long for freedom. Its wielders control the battlefield, pulling enemies together and using Swirl to spread other elements while shredding enemy resistances."
+  },
+  "electro": {
+    "accent": "elem-electro",
+    "icon": "electro",
+    "tag": "Genshin Element // Inazuma",
+    "title": "Electro",
+    "motto": "\"Fleeting sparks chasing timeless ideals.\"",
+    "f1Label": "Governing Archon",
+    "f1Name": "Raiden Shogun (Ei)",
+    "f1Role": "Electro Archon, God of Eternity (Inazuma)",
+    "notableLabel": "Notable Wielders",
+    "notable": [
+      "Yae Miko",
+      "Clorinde",
+      "Keqing"
+    ],
+    "body": "Electro reflects intensity, independence and the pursuit of something eternal in a fleeting world. Its wielders bring fast energy recharge and power Aggravate, Hyperbloom, Superconduct and Overloaded."
+  },
+  "dendro": {
+    "accent": "elem-dendro",
+    "icon": "dendro",
+    "tag": "Genshin Element // Sumeru",
+    "title": "Dendro",
+    "motto": "\"Seeds of curiosity grow into forests of insight.\"",
+    "f1Label": "Governing Archon",
+    "f1Name": "Nahida (Lesser Lord Kusanali)",
+    "f1Role": "Dendro Archon, God of Wisdom (Sumeru)",
+    "notableLabel": "Notable Wielders",
+    "notable": [
+      "Alhaitham",
+      "Tighnari",
+      "Kinich"
+    ],
+    "body": "Dendro embodies curiosity, study and the living web that connects all things. Its reactions grow into long chains (Bloom, Hyperbloom, Burgeon, Quicken and Spread) that reshape how a fight plays out."
+  },
+  "cryo": {
+    "accent": "elem-cryo",
+    "icon": "cryo",
+    "tag": "Genshin Element // Snezhnaya",
+    "title": "Cryo",
+    "motto": "\"Unwavering exterior concealing profound warmth.\"",
+    "f1Label": "Governing Archon",
+    "f1Name": "The Tsaritsa",
+    "f1Role": "Cryo Archon, ruler of Snezhnaya",
+    "notableLabel": "Notable Wielders",
+    "notable": [
+      "Kamisato Ayaka",
+      "Ganyu",
+      "Skirk"
+    ],
+    "body": "Cryo comes to those who carry heavy burdens behind a calm, disciplined face. In battle it locks enemies down with Freeze and sets up powerful reverse-Melt combos with Pyro."
+  },
+  "geo": {
+    "accent": "elem-geo",
+    "icon": "geo",
+    "tag": "Genshin Element // Liyue",
+    "title": "Geo",
+    "motto": "\"Grounded resolve that outlasts the tides.\"",
+    "f1Label": "Governing Archon",
+    "f1Name": "Zhongli (Morax)",
+    "f1Role": "Geo Archon, God of Contracts (Liyue)",
+    "notableLabel": "Notable Wielders",
+    "notable": [
+      "Navia",
+      "Albedo",
+      "Arataki Itto"
+    ],
+    "body": "Geo stands for integrity, promises kept and enduring strength. Rather than reacting with the other elements, it builds: crystal shields, solid constructs and heavy blows that break enemy poise."
+  }
+}
+  </script>
+  <script src="characters-genshin.js"></script>
+  <script src="profiles.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
